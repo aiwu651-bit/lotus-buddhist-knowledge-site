@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>佛教历史文化影像馆｜莲境图谱</title>
+  <meta name="description" content="13 个佛教历史文化专题、39 张横版场景配图，按文章主题整理为可放大阅读的东方历史影像馆。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2b2117;
+      --muted: #756653;
+      --gold: #b17b2a;
+      --gold-deep: #8c5d1d;
+      --paper: #f8f1e4;
+      --paper-soft: #fffaf0;
+      --line: rgba(147, 111, 54, .24);
+      --shadow: 0 18px 44px rgba(77, 48, 21, .12);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(197, 154, 84, .18), transparent 28%),
+        linear-gradient(180deg, #fffdf8 0%, #f5ecdc 46%, #fffaf0 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .shell { width: min(1240px, calc(100vw - 48px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 251, 244, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 74px;
+      display: grid;
+      grid-template-columns: 260px 1fr auto;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .lotus {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(177, 123, 42, .48);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--gold-deep);
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+    .brand strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 25px;
+      letter-spacing: .08em;
+      font-weight: 500;
+    }
+    .brand span span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+    .links { display: flex; justify-content: center; gap: clamp(20px, 4vw, 56px); color: #4c3a26; font-size: 15px; }
+    .links a { padding: 26px 0 23px; border-bottom: 2px solid transparent; }
+    .links a:hover, .links a.active { border-color: var(--gold); color: var(--gold-deep); }
+    .nav-cta, .primary {
+      border: 1px solid rgba(177, 123, 42, .48);
+      border-radius: 6px;
+      padding: 12px 24px;
+      background: linear-gradient(180deg, #c69039, #9a661f);
+      color: #fffaf0;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(132, 83, 25, .18);
+      cursor: pointer;
+    }
+    .hero {
+      min-height: 560px;
+      position: relative;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(255, 248, 235, .96) 0%, rgba(255, 241, 209, .78) 38%, rgba(43, 28, 15, .24) 76%),
+        url("assets/story-images/01-1.png") center right / auto 112% no-repeat,
+        linear-gradient(120deg, #f9ead1, #8f612d);
+    }
+    .hero-inner { position: relative; padding: 92px 0 78px; }
+    .eyebrow { margin: 0 0 18px; color: var(--gold-deep); font-family: var(--serif); letter-spacing: .24em; font-size: 14px; }
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 86px);
+      line-height: 1.1;
+      font-weight: 420;
+      letter-spacing: .02em;
+    }
+    .lead { max-width: 650px; margin: 26px 0 0; color: #5e4c36; font-size: 18px; line-height: 2; }
+    .metrics {
+      transform: translateY(-34px);
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 252, 246, .94);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .metric strong { display: block; font-family: var(--serif); color: var(--gold-deep); font-size: 34px; font-weight: 500; }
+    .metric span { color: var(--muted); font-size: 14px; }
+    .tools {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto;
+      gap: 16px;
+      margin: 24px 0 28px;
+    }
+    .tools input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 252, 246, .92);
+      padding: 14px 16px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+    .type-filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .type-filters button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 252, 246, .86);
+      color: #6f5637;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .type-filters button.active { background: #9d6b25; color: #fffaf0; border-color: #9d6b25; }
+    .topic-nav {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 0 18px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+    .topic-nav a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 252, 246, .84);
+      padding: 9px 13px;
+      color: #5f4529;
+      font-size: 13px;
+    }
+    .topic-nav span {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #27406c;
+      color: #fffaf0;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .topic-section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line);
+    }
+    .topic-section[hidden] { display: none; }
+    .topic-head {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .topic-mark {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #27406c;
+      color: #fffaf0;
+      font-family: var(--serif);
+      font-size: 28px;
+      box-shadow: var(--shadow);
+    }
+    .topic-kicker { color: var(--gold-deep); letter-spacing: .12em; font-size: 13px; margin-bottom: 8px; }
+    .topic-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 54px);
+      font-weight: 420;
+    }
+    .topic-head p { max-width: 880px; margin: 14px 0 0; color: var(--muted); line-height: 1.9; font-size: 16px; }
+    .scene-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .scene-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 252, 246, .96);
+      box-shadow: 0 10px 30px rgba(77, 48, 21, .08);
+    }
+    .image-button {
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: #eadbbf;
+      cursor: zoom-in;
+      display: block;
+    }
+    .image-button img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      transition: transform .28s ease, filter .28s ease;
+    }
+    .image-button:hover img { transform: scale(1.025); filter: saturate(1.04) contrast(1.02); }
+    .scene-copy { padding: 18px; }
+    .scene-style { color: var(--gold-deep); font-size: 12px; letter-spacing: .12em; margin-bottom: 8px; }
+    .scene-copy h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .scene-copy p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      background: rgba(255, 250, 240, .86);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      place-items: center;
+      background: rgba(29, 20, 12, .84);
+      backdrop-filter: blur(12px);
+      padding: 28px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-panel {
+      width: min(1320px, 100%);
+      max-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 24px;
+      align-items: center;
+    }
+    .lightbox img {
+      width: 100%;
+      max-height: calc(100vh - 80px);
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 24px 78px rgba(0,0,0,.38);
+      background: #f4e5ca;
+    }
+    .lightbox-copy {
+      border: 1px solid rgba(221, 185, 124, .56);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fffaf0, #f2e2c6);
+      padding: 26px;
+      box-shadow: 0 24px 78px rgba(0,0,0,.24);
+    }
+    .lightbox-copy span { color: var(--gold-deep); font-size: 13px; letter-spacing: .12em; }
+    .lightbox-copy h3 { margin: 10px 0 14px; font-family: var(--serif); font-size: 34px; font-weight: 420; }
+    .lightbox-copy p { color: var(--muted); line-height: 1.9; font-size: 15px; }
+    .close {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(255, 250, 240, .94);
+      color: var(--ink);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    @media (max-width: 980px) {
+      .nav { grid-template-columns: 1fr auto; }
+      .links { display: none; }
+      .hero { background-size: auto 90%; background-position: center bottom; }
+      .metrics, .scene-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tools, .lightbox-panel { grid-template-columns: 1fr; }
+      .type-filters { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 1240px); }
+      .nav { height: 68px; }
+      .brand strong { font-size: 22px; }
+      .nav-cta { display: none; }
+      .hero { min-height: 610px; background-position: center bottom; }
+      .hero-inner { padding-top: 70px; }
+      h1 { font-size: 46px; }
+      .metrics, .scene-grid, .topic-head { grid-template-columns: 1fr; }
+      .topic-mark { width: 60px; height: 60px; font-size: 24px; }
+      .lightbox { padding: 14px; }
+      .lightbox-panel { overflow: auto; }
+      .lightbox img { max-height: 52vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell nav" aria-label="主导航">
+      <a class="brand" href="index.html#top" aria-label="莲境图谱首页">
+        <span class="lotus">莲</span>
+        <span><strong>莲境图谱</strong><span>东方佛学 · 传统文化知识馆</span></span>
+      </a>
+      <div class="links">
+        <a href="index.html#featured">精选图谱</a>
+        <a href="index.html#atlas">全部典藏</a>
+        <a class="active" href="history-gallery.html">历史影像</a>
+        <a href="#stories">专题浏览</a>
+      </div>
+      <a class="nav-cta" href="index.html#atlas">返回图谱馆</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero-inner">
+        <p class="eyebrow">佛教历史文化影像馆</p>
+        <h1>沿着图像，重读佛教传入与流变。</h1>
+        <p class="lead">这里收录 13 个历史文化专题的横版场景图，从释迦牟尼生平、阿育王护法、丝绸之路东传，到玄奘西行、敦煌石窟与近代佛教复兴。每张图都可放大阅读，适合作为文章配图、专题页素材与文化学习入口。</p>
+      </div>
+    </section>
+
+    <div class="shell metrics">
+      <div class="metric"><strong>13</strong><span>个历史文化专题</span></div>
+      <div class="metric"><strong>39</strong><span>张横版场景图</span></div>
+      <div class="metric"><strong>16:9</strong><span>适合文章封面与网页展示</span></div>
+      <div class="metric"><strong>3</strong><span>张图讲清一个主题</span></div>
+    </div>
+
+    <section class="shell" id="stories">
+      <div class="tools">
+        <input id="search" type="search" placeholder="搜索：释迦牟尼、阿育王、丝绸之路、玄奘、敦煌、禅宗...">
+        <div class="type-filters" id="type-filters">
+          <button class="active" type="button" data-type="全部">全部</button>
+          <button type="button" data-type="必选">必选专题</button>
+          <button type="button" data-type="可选">扩展专题</button>
+        </div>
+      </div>
+      <nav class="topic-nav" aria-label="专题快速跳转">
+  <a href="#topic-01">
+    <span>01</span>
+    释迦牟尼的生平与觉悟之路
+  </a>
+  <a href="#topic-02">
+    <span>02</span>
+    阿育王与佛教的黄金时代
+  </a>
+  <a href="#topic-03">
+    <span>03</span>
+    丝绸之路上的佛法西来——佛教传入中国
+  </a>
+  <a href="#topic-04">
+    <span>04</span>
+    译经大师与文化桥梁
+  </a>
+  <a href="#topic-05">
+    <span>05</span>
+    一个人的求法之路
+  </a>
+  <a href="#topic-06">
+    <span>06</span>
+    从达摩到慧能
+  </a>
+  <a href="#topic-07">
+    <span>07</span>
+    莲花生大士与藏传佛教起源
+  </a>
+  <a href="#topic-08">
+    <span>08</span>
+    鉴真、空海与日本佛教
+  </a>
+  <a href="#topic-09">
+    <span>09</span>
+    阿底峡尊者与藏传佛教复兴
+  </a>
+  <a href="#topic-10">
+    <span>10</span>
+    沙漠中的佛教艺术宝库
+  </a>
+  <a href="#topic-11">
+    <span>11</span>
+    宗喀巴与格鲁派的兴起
+  </a>
+  <a href="#topic-12">
+    <span>12</span>
+    佛教与儒学、道教的碰撞与融合
+  </a>
+  <a href="#topic-13">
+    <span>13</span>
+    近代佛教复兴运动
+  </a></nav>
+      
+  <section class="topic-section" id="topic-01" data-type="必选" data-search="佛教起源：释迦牟尼的生平与觉悟之路 释迦牟尼的生平与觉悟之路 佛教起源于古印度的社会变动与思想探索。释迦牟尼从王族青年到出家求道者，再到觉悟者，他的生命故事不仅是宗教叙事，也是人类面对苦、无常与自由问题的一次深刻回答。 王子出城见四相 古印度城门外，年轻男性悉达多王子坐在马车上，神情震动而沉思。画面采用横向构图，左侧是华丽王族车驾与随从，右侧依次隐约呈现老人、病人、逝者队伍与一位安静修行者，形成由繁华走向无常的视觉对比。色彩前景可用金色、朱红表现王宫生活的富贵，远景逐渐转为灰蓝与土黄，氛围庄严、静默、带有命运转折感。 六年苦行后的中道转向 荒凉林地中，长期苦行后的悉达多盘坐在枯树旁，身体消瘦、肋骨分明，但眼神仍清明坚定。画面一侧是阴影、枯枝与贫瘠土地，象征极端苦行；另一侧有柔和光线照入，远处隐约出现供养与水流，暗示他将离开自我折磨，走向中道。整体色彩以褐色、灰青、淡金为主，气氛克制、深沉，突出内在醒悟的瞬间。 菩提树下黎明觉悟 菩提伽耶的菩提树下，悉达多端坐禅定，树冠展开如天然华盖。黎明第一缕光从地平线升起，照亮他的面庞与朴素袈裟，周围以极淡云气和远处退散的暗影表现魔罗诱惑已过，避免后世大型寺塔和过强佛像化光环。构图庄严居中，色彩由深蓝夜色过渡到金白晨光，氛围宁静、宏大、明澈。">
+    <div class="topic-head">
+      <div class="topic-mark">01</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>佛教起源：释迦牟尼的生平与觉悟之路</h2>
+        <p>佛教起源于古印度的社会变动与思想探索。释迦牟尼从王族青年到出家求道者，再到觉悟者，他的生命故事不仅是宗教叙事，也是人类面对苦、无常与自由问题的一次深刻回答。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/01-1.png" data-topic="佛教起源：释迦牟尼的生平与觉悟之路" data-title="王子出城见四相" data-desc="古印度城门外，年轻男性悉达多王子坐在马车上，神情震动而沉思。画面采用横向构图，左侧是华丽王族车驾与随从，右侧依次隐约呈现老人、病人、逝者队伍与一位安静修行者，形成由繁华走向无常的视觉对比。色彩前景可用金色、朱红表现王宫生活的富贵，远景逐渐转为灰蓝与土黄，氛围庄严、静默、带有命运转折感。">
+            <img src="assets/story-images/01-1.png" alt="王子出城见四相" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 1</div>
+            <h3>王子出城见四相</h3>
+            <p>古印度城门外，年轻男性悉达多王子坐在马车上，神情震动而沉思。画面采用横向构图，左侧是华丽王族车驾与随从，右侧依次隐约呈现老人、病人、逝者队伍与一位安静修行者，形成由繁华走向无常的视觉对比。色彩前景可用金色、朱红表现王宫生活的富贵，远景逐渐转为灰蓝与土黄，氛围庄严、静默、带有命运转折感。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/01-2.png" data-topic="佛教起源：释迦牟尼的生平与觉悟之路" data-title="六年苦行后的中道转向" data-desc="荒凉林地中，长期苦行后的悉达多盘坐在枯树旁，身体消瘦、肋骨分明，但眼神仍清明坚定。画面一侧是阴影、枯枝与贫瘠土地，象征极端苦行；另一侧有柔和光线照入，远处隐约出现供养与水流，暗示他将离开自我折磨，走向中道。整体色彩以褐色、灰青、淡金为主，气氛克制、深沉，突出内在醒悟的瞬间。">
+            <img src="assets/story-images/01-2.png" alt="六年苦行后的中道转向" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 2</div>
+            <h3>六年苦行后的中道转向</h3>
+            <p>荒凉林地中，长期苦行后的悉达多盘坐在枯树旁，身体消瘦、肋骨分明，但眼神仍清明坚定。画面一侧是阴影、枯枝与贫瘠土地，象征极端苦行；另一侧有柔和光线照入，远处隐约出现供养与水流，暗示他将离开自我折磨，走向中道。整体色彩以褐色、灰青、淡金为主，气氛克制、深沉，突出内在醒悟的瞬间。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/01-3.png" data-topic="佛教起源：释迦牟尼的生平与觉悟之路" data-title="菩提树下黎明觉悟" data-desc="菩提伽耶的菩提树下，悉达多端坐禅定，树冠展开如天然华盖。黎明第一缕光从地平线升起，照亮他的面庞与朴素袈裟，周围以极淡云气和远处退散的暗影表现魔罗诱惑已过，避免后世大型寺塔和过强佛像化光环。构图庄严居中，色彩由深蓝夜色过渡到金白晨光，氛围宁静、宏大、明澈。">
+            <img src="assets/story-images/01-3.png" alt="菩提树下黎明觉悟" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">中国水墨 · 场景 3</div>
+            <h3>菩提树下黎明觉悟</h3>
+            <p>菩提伽耶的菩提树下，悉达多端坐禅定，树冠展开如天然华盖。黎明第一缕光从地平线升起，照亮他的面庞与朴素袈裟，周围以极淡云气和远处退散的暗影表现魔罗诱惑已过，避免后世大型寺塔和过强佛像化光环。构图庄严居中，色彩由深蓝夜色过渡到金白晨光，氛围宁静、宏大、明澈。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-02" data-type="必选" data-search="阿育王与佛教的黄金时代 阿育王与佛教的黄金时代 阿育王把帝国权力、道德治理与佛教传播连接起来，使佛教从恒河流域的修行传统走向跨地域文明网络。 羯陵伽战场后的王者忏悔 黄昏的羯陵伽战场上，天空被暗红与灰紫色云层压低，远处烟尘未散，破损战旗、倒伏车轮与寂静的人群形成沉重背景。阿育王身披孔雀王朝甲胄，站在高处俯视战后荒原，面容悲悯而震动，身旁随从低首无言。画面以强烈明暗对比表现权力胜利后的精神崩塌，整体氛围庄严、悲怆、带有历史转折感。 石柱诏令与以法征服 宽阔古道旁矗立着高大的阿育王石柱，柱身刻满诏令文字，顶部带有庄严的狮子柱头。不同族群与语言背景的人们围在柱下阅读、聆听官员宣读诏令：僧侣、商旅、农民、妇女与儿童共同聚集。阳光从云隙洒下，照亮石柱与人群，象征帝国命令从军事荣耀转向公共伦理与宽容善治。构图以石柱为中心轴，背景有道路、远山和行旅队伍。 桑奇佛塔与佛教走向亚洲 清晨金光中的桑奇佛塔庄严圆满，主体保持半球形覆钵，顶部仅有方形平头、竖杆与层叠伞盖，不出现大型楼阁。信众与僧侣沿着佛塔缓缓绕行礼拜，石制门栏上浮雕莲花、法轮和供养场景。前景有即将远行的弘法使者与商旅队伍，带着经卷和供品走向远方道路，背景以山路和云霞暗示佛教向更广阔亚洲传播。">
+    <div class="topic-head">
+      <div class="topic-mark">02</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>阿育王与佛教的黄金时代</h2>
+        <p>阿育王把帝国权力、道德治理与佛教传播连接起来，使佛教从恒河流域的修行传统走向跨地域文明网络。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/02-1.png" data-topic="阿育王与佛教的黄金时代" data-title="羯陵伽战场后的王者忏悔" data-desc="黄昏的羯陵伽战场上，天空被暗红与灰紫色云层压低，远处烟尘未散，破损战旗、倒伏车轮与寂静的人群形成沉重背景。阿育王身披孔雀王朝甲胄，站在高处俯视战后荒原，面容悲悯而震动，身旁随从低首无言。画面以强烈明暗对比表现权力胜利后的精神崩塌，整体氛围庄严、悲怆、带有历史转折感。">
+            <img src="assets/story-images/02-1.png" alt="羯陵伽战场后的王者忏悔" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 1</div>
+            <h3>羯陵伽战场后的王者忏悔</h3>
+            <p>黄昏的羯陵伽战场上，天空被暗红与灰紫色云层压低，远处烟尘未散，破损战旗、倒伏车轮与寂静的人群形成沉重背景。阿育王身披孔雀王朝甲胄，站在高处俯视战后荒原，面容悲悯而震动，身旁随从低首无言。画面以强烈明暗对比表现权力胜利后的精神崩塌，整体氛围庄严、悲怆、带有历史转折感。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/02-2.png" data-topic="阿育王与佛教的黄金时代" data-title="石柱诏令与以法征服" data-desc="宽阔古道旁矗立着高大的阿育王石柱，柱身刻满诏令文字，顶部带有庄严的狮子柱头。不同族群与语言背景的人们围在柱下阅读、聆听官员宣读诏令：僧侣、商旅、农民、妇女与儿童共同聚集。阳光从云隙洒下，照亮石柱与人群，象征帝国命令从军事荣耀转向公共伦理与宽容善治。构图以石柱为中心轴，背景有道路、远山和行旅队伍。">
+            <img src="assets/story-images/02-2.png" alt="石柱诏令与以法征服" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 2</div>
+            <h3>石柱诏令与以法征服</h3>
+            <p>宽阔古道旁矗立着高大的阿育王石柱，柱身刻满诏令文字，顶部带有庄严的狮子柱头。不同族群与语言背景的人们围在柱下阅读、聆听官员宣读诏令：僧侣、商旅、农民、妇女与儿童共同聚集。阳光从云隙洒下，照亮石柱与人群，象征帝国命令从军事荣耀转向公共伦理与宽容善治。构图以石柱为中心轴，背景有道路、远山和行旅队伍。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/02-3.png" data-topic="阿育王与佛教的黄金时代" data-title="桑奇佛塔与佛教走向亚洲" data-desc="清晨金光中的桑奇佛塔庄严圆满，主体保持半球形覆钵，顶部仅有方形平头、竖杆与层叠伞盖，不出现大型楼阁。信众与僧侣沿着佛塔缓缓绕行礼拜，石制门栏上浮雕莲花、法轮和供养场景。前景有即将远行的弘法使者与商旅队伍，带着经卷和供品走向远方道路，背景以山路和云霞暗示佛教向更广阔亚洲传播。">
+            <img src="assets/story-images/02-3.png" alt="桑奇佛塔与佛教走向亚洲" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">中国水墨 · 场景 3</div>
+            <h3>桑奇佛塔与佛教走向亚洲</h3>
+            <p>清晨金光中的桑奇佛塔庄严圆满，主体保持半球形覆钵，顶部仅有方形平头、竖杆与层叠伞盖，不出现大型楼阁。信众与僧侣沿着佛塔缓缓绕行礼拜，石制门栏上浮雕莲花、法轮和供养场景。前景有即将远行的弘法使者与商旅队伍，带着经卷和供品走向远方道路，背景以山路和云霞暗示佛教向更广阔亚洲传播。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-03" data-type="必选" data-search="丝绸之路上的佛法西来——佛教传入中国 丝绸之路上的佛法西来——佛教传入中国 佛教传入中国不是一次单点事件，而是伴随丝绸之路商旅、使节、僧侣与译经活动逐渐展开的文明交流过程。 白马驮经入洛阳 黄昏的东汉洛阳城门前，一匹白马缓缓走来，背上驮着卷轴经书与小型佛像，汉地使者与西域僧人并行入城。城门与望楼保持朴素汉代土木形制，减少唐宋化屋檐、夸张旗幡和影视化装饰；迎候人群克制而庄重。色彩以暖金、土黄、深朱为主，突出佛法从远方进入中原都城的象征感。 西域绿洲的商旅与僧侣 广阔沙漠中的绿洲城邦，驼队在水源旁停歇，商人卸下丝绸、香料、宝石，僧侣在树荫下向旅人讲经，远处有佛塔、寺院和雪山轮廓。构图展现丝绸之路不是单纯商道，而是观念、图像、语言与信仰流动的交汇处。色彩以沙金、绿松石、群青和白色雪峰形成对比，氛围辽阔而神圣。 译经堂中的文明翻译 洛阳或长安的译经堂内，来自西域的译师、汉地僧人和士人围坐在案前，一人诵读梵文或胡语经典，一人解释义理，书记员用毛笔写下汉文译本。案上有竹简、纸卷、油灯和佛像，墙边堆放经箱。窗外微光照入，形成安静专注的氛围，表现佛教真正进入汉语思想世界的关键时刻。">
+    <div class="topic-head">
+      <div class="topic-mark">03</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>丝绸之路上的佛法西来——佛教传入中国</h2>
+        <p>佛教传入中国不是一次单点事件，而是伴随丝绸之路商旅、使节、僧侣与译经活动逐渐展开的文明交流过程。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/03-1.png" data-topic="丝绸之路上的佛法西来——佛教传入中国" data-title="白马驮经入洛阳" data-desc="黄昏的东汉洛阳城门前，一匹白马缓缓走来，背上驮着卷轴经书与小型佛像，汉地使者与西域僧人并行入城。城门与望楼保持朴素汉代土木形制，减少唐宋化屋檐、夸张旗幡和影视化装饰；迎候人群克制而庄重。色彩以暖金、土黄、深朱为主，突出佛法从远方进入中原都城的象征感。">
+            <img src="assets/story-images/03-1.png" alt="白马驮经入洛阳" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 1</div>
+            <h3>白马驮经入洛阳</h3>
+            <p>黄昏的东汉洛阳城门前，一匹白马缓缓走来，背上驮着卷轴经书与小型佛像，汉地使者与西域僧人并行入城。城门与望楼保持朴素汉代土木形制，减少唐宋化屋檐、夸张旗幡和影视化装饰；迎候人群克制而庄重。色彩以暖金、土黄、深朱为主，突出佛法从远方进入中原都城的象征感。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/03-2.png" data-topic="丝绸之路上的佛法西来——佛教传入中国" data-title="西域绿洲的商旅与僧侣" data-desc="广阔沙漠中的绿洲城邦，驼队在水源旁停歇，商人卸下丝绸、香料、宝石，僧侣在树荫下向旅人讲经，远处有佛塔、寺院和雪山轮廓。构图展现丝绸之路不是单纯商道，而是观念、图像、语言与信仰流动的交汇处。色彩以沙金、绿松石、群青和白色雪峰形成对比，氛围辽阔而神圣。">
+            <img src="assets/story-images/03-2.png" alt="西域绿洲的商旅与僧侣" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 2</div>
+            <h3>西域绿洲的商旅与僧侣</h3>
+            <p>广阔沙漠中的绿洲城邦，驼队在水源旁停歇，商人卸下丝绸、香料、宝石，僧侣在树荫下向旅人讲经，远处有佛塔、寺院和雪山轮廓。构图展现丝绸之路不是单纯商道，而是观念、图像、语言与信仰流动的交汇处。色彩以沙金、绿松石、群青和白色雪峰形成对比，氛围辽阔而神圣。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/03-3.png" data-topic="丝绸之路上的佛法西来——佛教传入中国" data-title="译经堂中的文明翻译" data-desc="洛阳或长安的译经堂内，来自西域的译师、汉地僧人和士人围坐在案前，一人诵读梵文或胡语经典，一人解释义理，书记员用毛笔写下汉文译本。案上有竹简、纸卷、油灯和佛像，墙边堆放经箱。窗外微光照入，形成安静专注的氛围，表现佛教真正进入汉语思想世界的关键时刻。">
+            <img src="assets/story-images/03-3.png" alt="译经堂中的文明翻译" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 3</div>
+            <h3>译经堂中的文明翻译</h3>
+            <p>洛阳或长安的译经堂内，来自西域的译师、汉地僧人和士人围坐在案前，一人诵读梵文或胡语经典，一人解释义理，书记员用毛笔写下汉文译本。案上有竹简、纸卷、油灯和佛像，墙边堆放经箱。窗外微光照入，形成安静专注的氛围，表现佛教真正进入汉语思想世界的关键时刻。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-04" data-type="必选" data-search="鸠摩罗什：译经大师与文化桥梁 译经大师与文化桥梁 鸠摩罗什不仅是佛经翻译家，更是连接印度、西域与中土思想世界的文化桥梁。他让佛教义理进入成熟汉语表达，也深刻影响中国佛教宗派、文学语言与东亚思想史。 龟兹绿洲中的少年求法 丝绸之路北道的龟兹绿洲，远处是沙漠、雪山与土黄色城墙，近处寺院庭院里，少年鸠摩罗什以少年僧形象随母出家，母亲呈现为尼僧而非贵族仕女，二人坐在经卷与贝叶书旁学习。庭院中有西域僧人、龟兹人物和来自远方的行旅，表现印度、西域与佛教知识在绿洲城邦交汇。 长安译场的灯火与辩义 公元401年后的长安译场，宽阔殿堂内灯火通明，鸠摩罗什以剃发高僧形象端坐中央，手持梵本或西域写本讲解义理。僧肇、僧睿、道生、道融等僧人与学者围坐案前，有人笔受，有人校订，有人低声讨论。案上铺满纸卷、竹简、砚台、油灯和佛像，文字细节以简洁清楚的经行和空白卷面表现，避免伪文字抢眼。 从梵本到汉文的文明桥梁 画面以象征性构图表现鸠摩罗什的文化桥梁意义：左侧是西域驼队、龟兹佛寺与印度贝叶经，右侧是长安城、汉文经卷和诵经僧众，中间由一条发光的经卷之桥连接。桥上鸠摩罗什以僧人形象持卷而立，脚下以少量可辨识的“空”“智慧”“中道”汉字和金色光流表现思想转译，避免把整幅画做成不可读伪字。">
+    <div class="topic-head">
+      <div class="topic-mark">04</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>鸠摩罗什：译经大师与文化桥梁</h2>
+        <p>鸠摩罗什不仅是佛经翻译家，更是连接印度、西域与中土思想世界的文化桥梁。他让佛教义理进入成熟汉语表达，也深刻影响中国佛教宗派、文学语言与东亚思想史。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/04-1.png" data-topic="鸠摩罗什：译经大师与文化桥梁" data-title="龟兹绿洲中的少年求法" data-desc="丝绸之路北道的龟兹绿洲，远处是沙漠、雪山与土黄色城墙，近处寺院庭院里，少年鸠摩罗什以少年僧形象随母出家，母亲呈现为尼僧而非贵族仕女，二人坐在经卷与贝叶书旁学习。庭院中有西域僧人、龟兹人物和来自远方的行旅，表现印度、西域与佛教知识在绿洲城邦交汇。">
+            <img src="assets/story-images/04-1.png" alt="龟兹绿洲中的少年求法" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 1</div>
+            <h3>龟兹绿洲中的少年求法</h3>
+            <p>丝绸之路北道的龟兹绿洲，远处是沙漠、雪山与土黄色城墙，近处寺院庭院里，少年鸠摩罗什以少年僧形象随母出家，母亲呈现为尼僧而非贵族仕女，二人坐在经卷与贝叶书旁学习。庭院中有西域僧人、龟兹人物和来自远方的行旅，表现印度、西域与佛教知识在绿洲城邦交汇。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/04-2.png" data-topic="鸠摩罗什：译经大师与文化桥梁" data-title="长安译场的灯火与辩义" data-desc="公元401年后的长安译场，宽阔殿堂内灯火通明，鸠摩罗什以剃发高僧形象端坐中央，手持梵本或西域写本讲解义理。僧肇、僧睿、道生、道融等僧人与学者围坐案前，有人笔受，有人校订，有人低声讨论。案上铺满纸卷、竹简、砚台、油灯和佛像，文字细节以简洁清楚的经行和空白卷面表现，避免伪文字抢眼。">
+            <img src="assets/story-images/04-2.png" alt="长安译场的灯火与辩义" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 2</div>
+            <h3>长安译场的灯火与辩义</h3>
+            <p>公元401年后的长安译场，宽阔殿堂内灯火通明，鸠摩罗什以剃发高僧形象端坐中央，手持梵本或西域写本讲解义理。僧肇、僧睿、道生、道融等僧人与学者围坐案前，有人笔受，有人校订，有人低声讨论。案上铺满纸卷、竹简、砚台、油灯和佛像，文字细节以简洁清楚的经行和空白卷面表现，避免伪文字抢眼。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/04-3.png" data-topic="鸠摩罗什：译经大师与文化桥梁" data-title="从梵本到汉文的文明桥梁" data-desc="画面以象征性构图表现鸠摩罗什的文化桥梁意义：左侧是西域驼队、龟兹佛寺与印度贝叶经，右侧是长安城、汉文经卷和诵经僧众，中间由一条发光的经卷之桥连接。桥上鸠摩罗什以僧人形象持卷而立，脚下以少量可辨识的“空”“智慧”“中道”汉字和金色光流表现思想转译，避免把整幅画做成不可读伪字。">
+            <img src="assets/story-images/04-3.png" alt="从梵本到汉文的文明桥梁" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 3</div>
+            <h3>从梵本到汉文的文明桥梁</h3>
+            <p>画面以象征性构图表现鸠摩罗什的文化桥梁意义：左侧是西域驼队、龟兹佛寺与印度贝叶经，右侧是长安城、汉文经卷和诵经僧众，中间由一条发光的经卷之桥连接。桥上鸠摩罗什以僧人形象持卷而立，脚下以少量可辨识的“空”“智慧”“中道”汉字和金色光流表现思想转译，避免把整幅画做成不可读伪字。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-05" data-type="必选" data-search="玄奘西行：一个人的求法之路 一个人的求法之路 玄奘西行不是神魔小说的开端，而是一位唐代僧人面对经典疑难、制度限制与生死险途时作出的选择。他用十七年把个人求法变成中印文化交流史上的大事件。 莫贺延碛中的孤身求法者 莫贺延碛的荒漠远景，天空与戈壁占据画面大部分，玄奘只作为远处一个很小的孤身僧人剪影出现，背负经囊，沿碎石沙路艰难前行。远处有低矮关隘遗迹和风沙，突出人与天地的悬殊比例，而非英雄式近景海报。 高昌王宫中的去留抉择 绿洲城邦的宫殿与佛寺交错在画面中，金色夕光照亮葡萄藤、水渠与土黄色城墙。高昌王麹文泰在殿前恭敬挽留，侍从手捧供养与行旅物资；玄奘站在画面中央偏前，神情平静而坚定，身体朝向远方雪山与西行道路。画面以温暖富足的绿洲对比远方艰险道路，表现他拒绝安逸、继续求法的关键选择。 那烂陀寺的学问之光 那烂陀寺庭院中，红砖寺院、回廊与讲学空间在温和光线中展开，戒贤法师或高僧在众僧环绕中讲授义理，玄奘坐在一侧认真记录。经卷与贝叶经以干净纹理、空白页或少量抽象行线呈现，不放大不可读伪文字。">
+    <div class="topic-head">
+      <div class="topic-mark">05</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>玄奘西行：一个人的求法之路</h2>
+        <p>玄奘西行不是神魔小说的开端，而是一位唐代僧人面对经典疑难、制度限制与生死险途时作出的选择。他用十七年把个人求法变成中印文化交流史上的大事件。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/05-1.png" data-topic="玄奘西行：一个人的求法之路" data-title="莫贺延碛中的孤身求法者" data-desc="莫贺延碛的荒漠远景，天空与戈壁占据画面大部分，玄奘只作为远处一个很小的孤身僧人剪影出现，背负经囊，沿碎石沙路艰难前行。远处有低矮关隘遗迹和风沙，突出人与天地的悬殊比例，而非英雄式近景海报。">
+            <img src="assets/story-images/05-1.png" alt="莫贺延碛中的孤身求法者" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 1</div>
+            <h3>莫贺延碛中的孤身求法者</h3>
+            <p>莫贺延碛的荒漠远景，天空与戈壁占据画面大部分，玄奘只作为远处一个很小的孤身僧人剪影出现，背负经囊，沿碎石沙路艰难前行。远处有低矮关隘遗迹和风沙，突出人与天地的悬殊比例，而非英雄式近景海报。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/05-2.png" data-topic="玄奘西行：一个人的求法之路" data-title="高昌王宫中的去留抉择" data-desc="绿洲城邦的宫殿与佛寺交错在画面中，金色夕光照亮葡萄藤、水渠与土黄色城墙。高昌王麹文泰在殿前恭敬挽留，侍从手捧供养与行旅物资；玄奘站在画面中央偏前，神情平静而坚定，身体朝向远方雪山与西行道路。画面以温暖富足的绿洲对比远方艰险道路，表现他拒绝安逸、继续求法的关键选择。">
+            <img src="assets/story-images/05-2.png" alt="高昌王宫中的去留抉择" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 2</div>
+            <h3>高昌王宫中的去留抉择</h3>
+            <p>绿洲城邦的宫殿与佛寺交错在画面中，金色夕光照亮葡萄藤、水渠与土黄色城墙。高昌王麹文泰在殿前恭敬挽留，侍从手捧供养与行旅物资；玄奘站在画面中央偏前，神情平静而坚定，身体朝向远方雪山与西行道路。画面以温暖富足的绿洲对比远方艰险道路，表现他拒绝安逸、继续求法的关键选择。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/05-3.png" data-topic="玄奘西行：一个人的求法之路" data-title="那烂陀寺的学问之光" data-desc="那烂陀寺庭院中，红砖寺院、回廊与讲学空间在温和光线中展开，戒贤法师或高僧在众僧环绕中讲授义理，玄奘坐在一侧认真记录。经卷与贝叶经以干净纹理、空白页或少量抽象行线呈现，不放大不可读伪文字。">
+            <img src="assets/story-images/05-3.png" alt="那烂陀寺的学问之光" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 3</div>
+            <h3>那烂陀寺的学问之光</h3>
+            <p>那烂陀寺庭院中，红砖寺院、回廊与讲学空间在温和光线中展开，戒贤法师或高僧在众僧环绕中讲授义理，玄奘坐在一侧认真记录。经卷与贝叶经以干净纹理、空白页或少量抽象行线呈现，不放大不可读伪文字。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-06" data-type="必选" data-search="禅宗的诞生：从达摩到慧能 从达摩到慧能 禅宗不是突然出现的神秘宗派，而是在印度禅观、汉地佛教、士人文化与祖师传承叙事中逐渐形成的中国化佛教。从达摩到慧能，禅宗完成了从修行方法到文化精神的转变。 梁武帝殿前的无功德 南朝宫殿内，梁武帝端坐高处，身后是金色帷幕、佛像、经卷与供养器物，象征造寺写经供僧的宏大功德。达摩身披深色僧衣，立于殿中偏前位置，神情沉静而锋利，回答“无功德”的瞬间让满殿侍从与僧众陷入静默。画面以华丽宫廷金红色调对比达摩朴素衣袍，构图突出外在功德与内在觉悟之间的张力，氛围庄严、克制而富有思想冲击。 东山法门的晨钟坐禅 湖北黄梅东山道场的清晨，薄雾缭绕山林，寺院木构殿堂与石阶层层展开。道信或弘忍端坐讲法，众多僧人整齐坐禅、行香、听法，近处有经卷、蒲团与晨钟，远处山路上仍有学人前来。画面表现禅宗从少数师徒密传走向稳定僧团与大众修行的阶段，色彩以青灰、墨绿、木褐与淡金晨光为主，氛围清净、沉稳、有持续生长的力量。 慧能偈颂照亮黄梅夜壁 黄梅寺院的夜晚，昏黄油灯照着一面白墙，墙上以清晰但不必逐字完全可读的书法结构呈现神秀偈与慧能偈。年轻慧能衣着朴素，站在墙前口述偈语，由旁边一位僧人代笔书写，周围僧众神情惊异，五祖弘忍在暗处静静注视。画面以暗夜、灯火和墙上墨迹形成视觉中心，避免把慧能表现为亲自执笔。">
+    <div class="topic-head">
+      <div class="topic-mark">06</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>禅宗的诞生：从达摩到慧能</h2>
+        <p>禅宗不是突然出现的神秘宗派，而是在印度禅观、汉地佛教、士人文化与祖师传承叙事中逐渐形成的中国化佛教。从达摩到慧能，禅宗完成了从修行方法到文化精神的转变。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/06-1.png" data-topic="禅宗的诞生：从达摩到慧能" data-title="梁武帝殿前的无功德" data-desc="南朝宫殿内，梁武帝端坐高处，身后是金色帷幕、佛像、经卷与供养器物，象征造寺写经供僧的宏大功德。达摩身披深色僧衣，立于殿中偏前位置，神情沉静而锋利，回答“无功德”的瞬间让满殿侍从与僧众陷入静默。画面以华丽宫廷金红色调对比达摩朴素衣袍，构图突出外在功德与内在觉悟之间的张力，氛围庄严、克制而富有思想冲击。">
+            <img src="assets/story-images/06-1.png" alt="梁武帝殿前的无功德" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 1</div>
+            <h3>梁武帝殿前的无功德</h3>
+            <p>南朝宫殿内，梁武帝端坐高处，身后是金色帷幕、佛像、经卷与供养器物，象征造寺写经供僧的宏大功德。达摩身披深色僧衣，立于殿中偏前位置，神情沉静而锋利，回答“无功德”的瞬间让满殿侍从与僧众陷入静默。画面以华丽宫廷金红色调对比达摩朴素衣袍，构图突出外在功德与内在觉悟之间的张力，氛围庄严、克制而富有思想冲击。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/06-2.png" data-topic="禅宗的诞生：从达摩到慧能" data-title="东山法门的晨钟坐禅" data-desc="湖北黄梅东山道场的清晨，薄雾缭绕山林，寺院木构殿堂与石阶层层展开。道信或弘忍端坐讲法，众多僧人整齐坐禅、行香、听法，近处有经卷、蒲团与晨钟，远处山路上仍有学人前来。画面表现禅宗从少数师徒密传走向稳定僧团与大众修行的阶段，色彩以青灰、墨绿、木褐与淡金晨光为主，氛围清净、沉稳、有持续生长的力量。">
+            <img src="assets/story-images/06-2.png" alt="东山法门的晨钟坐禅" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">中国水墨 · 场景 2</div>
+            <h3>东山法门的晨钟坐禅</h3>
+            <p>湖北黄梅东山道场的清晨，薄雾缭绕山林，寺院木构殿堂与石阶层层展开。道信或弘忍端坐讲法，众多僧人整齐坐禅、行香、听法，近处有经卷、蒲团与晨钟，远处山路上仍有学人前来。画面表现禅宗从少数师徒密传走向稳定僧团与大众修行的阶段，色彩以青灰、墨绿、木褐与淡金晨光为主，氛围清净、沉稳、有持续生长的力量。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/06-3.png" data-topic="禅宗的诞生：从达摩到慧能" data-title="慧能偈颂照亮黄梅夜壁" data-desc="黄梅寺院的夜晚，昏黄油灯照着一面白墙，墙上以清晰但不必逐字完全可读的书法结构呈现神秀偈与慧能偈。年轻慧能衣着朴素，站在墙前口述偈语，由旁边一位僧人代笔书写，周围僧众神情惊异，五祖弘忍在暗处静静注视。画面以暗夜、灯火和墙上墨迹形成视觉中心，避免把慧能表现为亲自执笔。">
+            <img src="assets/story-images/06-3.png" alt="慧能偈颂照亮黄梅夜壁" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 3</div>
+            <h3>慧能偈颂照亮黄梅夜壁</h3>
+            <p>黄梅寺院的夜晚，昏黄油灯照着一面白墙，墙上以清晰但不必逐字完全可读的书法结构呈现神秀偈与慧能偈。年轻慧能衣着朴素，站在墙前口述偈语，由旁边一位僧人代笔书写，周围僧众神情惊异，五祖弘忍在暗处静静注视。画面以暗夜、灯火和墙上墨迹形成视觉中心，避免把慧能表现为亲自执笔。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-07" data-type="必选" data-search="佛教传入西藏：莲花生大士与藏传佛教起源 莲花生大士与藏传佛教起源 佛教传入西藏并非一夜完成。它经历了王权支持、翻译工程、寺院制度建立与本土信仰融合，莲花生大士则成为这一历史转折中最具象征力的人物。 雪山光路上的莲花生入藏 辽阔雪域高原横展在画面中，远处雪山被清晨金光照亮，山谷间云雾翻涌。莲花生大士身着华丽密教法衣，头戴莲花帽，手持金刚杵与嘎巴拉碗，立于通往西藏的山口，身后随行者牵马携经，前方只以模糊山谷、早期城郭剪影和经幡暗示拉萨方向，不出现布达拉宫式宏大宫堡。 桑耶寺化作佛教宇宙地图 桑耶寺建筑群从高处俯瞰，中央主殿如须弥山般耸立，四周殿宇象征四大部洲，藏、汉、印三种建筑风格在同一寺院中交汇。赤松德赞、寂护、莲花生与来自印度、汉地、于阗等地的僧人站在寺院广场，七名贵族子弟剃度受戒，经幡、法器与香烟在风中升起。画面色彩以朱红、金黄、青绿和雪白为主，表现佛法在吐蕃从象征性崇奉转入制度化扎根的时刻。 灯下译师锤炼藏文经典 夜色中的寺院经堂被酥油灯照亮，低案上铺满贝叶经、藏文手稿、墨笔与木牍。印度高僧、藏地译师和年轻僧人围坐讨论，一个人指向梵文原典，另一人正在藏文稿上斟酌书写，墙边堆放尚未整理的经卷。窗外可见高原月色与寺院轮廓，室内暖黄灯光映出专注面容，氛围安静、艰辛而充满文明奠基感。">
+    <div class="topic-head">
+      <div class="topic-mark">07</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>佛教传入西藏：莲花生大士与藏传佛教起源</h2>
+        <p>佛教传入西藏并非一夜完成。它经历了王权支持、翻译工程、寺院制度建立与本土信仰融合，莲花生大士则成为这一历史转折中最具象征力的人物。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/07-1.png" data-topic="佛教传入西藏：莲花生大士与藏传佛教起源" data-title="雪山光路上的莲花生入藏" data-desc="辽阔雪域高原横展在画面中，远处雪山被清晨金光照亮，山谷间云雾翻涌。莲花生大士身着华丽密教法衣，头戴莲花帽，手持金刚杵与嘎巴拉碗，立于通往西藏的山口，身后随行者牵马携经，前方只以模糊山谷、早期城郭剪影和经幡暗示拉萨方向，不出现布达拉宫式宏大宫堡。">
+            <img src="assets/story-images/07-1.png" alt="雪山光路上的莲花生入藏" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">唐卡 · 场景 1</div>
+            <h3>雪山光路上的莲花生入藏</h3>
+            <p>辽阔雪域高原横展在画面中，远处雪山被清晨金光照亮，山谷间云雾翻涌。莲花生大士身着华丽密教法衣，头戴莲花帽，手持金刚杵与嘎巴拉碗，立于通往西藏的山口，身后随行者牵马携经，前方只以模糊山谷、早期城郭剪影和经幡暗示拉萨方向，不出现布达拉宫式宏大宫堡。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/07-2.png" data-topic="佛教传入西藏：莲花生大士与藏传佛教起源" data-title="桑耶寺化作佛教宇宙地图" data-desc="桑耶寺建筑群从高处俯瞰，中央主殿如须弥山般耸立，四周殿宇象征四大部洲，藏、汉、印三种建筑风格在同一寺院中交汇。赤松德赞、寂护、莲花生与来自印度、汉地、于阗等地的僧人站在寺院广场，七名贵族子弟剃度受戒，经幡、法器与香烟在风中升起。画面色彩以朱红、金黄、青绿和雪白为主，表现佛法在吐蕃从象征性崇奉转入制度化扎根的时刻。">
+            <img src="assets/story-images/07-2.png" alt="桑耶寺化作佛教宇宙地图" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 2</div>
+            <h3>桑耶寺化作佛教宇宙地图</h3>
+            <p>桑耶寺建筑群从高处俯瞰，中央主殿如须弥山般耸立，四周殿宇象征四大部洲，藏、汉、印三种建筑风格在同一寺院中交汇。赤松德赞、寂护、莲花生与来自印度、汉地、于阗等地的僧人站在寺院广场，七名贵族子弟剃度受戒，经幡、法器与香烟在风中升起。画面色彩以朱红、金黄、青绿和雪白为主，表现佛法在吐蕃从象征性崇奉转入制度化扎根的时刻。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/07-3.png" data-topic="佛教传入西藏：莲花生大士与藏传佛教起源" data-title="灯下译师锤炼藏文经典" data-desc="夜色中的寺院经堂被酥油灯照亮，低案上铺满贝叶经、藏文手稿、墨笔与木牍。印度高僧、藏地译师和年轻僧人围坐讨论，一个人指向梵文原典，另一人正在藏文稿上斟酌书写，墙边堆放尚未整理的经卷。窗外可见高原月色与寺院轮廓，室内暖黄灯光映出专注面容，氛围安静、艰辛而充满文明奠基感。">
+            <img src="assets/story-images/07-3.png" alt="灯下译师锤炼藏文经典" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 3</div>
+            <h3>灯下译师锤炼藏文经典</h3>
+            <p>夜色中的寺院经堂被酥油灯照亮，低案上铺满贝叶经、藏文手稿、墨笔与木牍。印度高僧、藏地译师和年轻僧人围坐讨论，一个人指向梵文原典，另一人正在藏文稿上斟酌书写，墙边堆放尚未整理的经卷。窗外可见高原月色与寺院轮廓，室内暖黄灯光映出专注面容，氛围安静、艰辛而充满文明奠基感。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-08" data-type="必选" data-search="佛教东渡日本：鉴真、空海与日本佛教 鉴真、空海与日本佛教 佛教入日不是一次单向“传教”，而是东亚海上交通、国家治理、僧侣求法与文化再造共同推动的历史进程。鉴真带去戒律制度，空海从唐代长安带回密教经典、曼荼罗、法具与仪轨，并在日本重新组织、发展为真言宗，二人改变了日本佛教的形态。 风暴海上鉴真第六次东渡 苍茫东海占据画面主体，巨浪翻卷，乌云中透出一束微弱金光。年迈失明的鉴真身披唐代僧衣，端坐在遣唐使船的舱前，面容平静而坚毅，身旁弟子护持经卷、戒本、药箱与法器。船帆在风雨中绷紧，远处隐约可见日本海岸的晨光。画面以深蓝灰海浪、冷白浪花和温暖佛光形成强烈对比，表现六次东渡终于抵达前的危险、承担与信念。 东大寺戒坛上的日本佛教立戒 奈良东大寺的宏阔殿堂内，戒坛庄严设立，香烟在金色佛像前缓缓升起。鉴真坐于坛上为天皇、皇族与僧尼授戒，弟子分列两侧，手持戒本与供具。殿内木构梁柱高大深沉，朱红、金黄与墨黑交织，窗外透入清晨光线，照亮跪坐受戒的人群。构图突出戒坛中心与四周僧团秩序，表现日本佛教从崇奉佛力走向制度化僧团的历史时刻。 青龙寺灌顶与真言密教东传 长安青龙寺的密教殿堂内，壁上展开胎藏界与金刚界曼荼罗，烛火映照金色法具与彩绘幡幢。青年空海跪坐受灌顶，惠果阿阇梨立于坛前传法，金刚杵、铃、法水与经卷陈列在低案上。殿外可见长安夜色与寺院轮廓，室内色彩以朱红、孔雀蓝、金色和深紫为主，表现空海获得密教传承，后来在日本组织、发展为真言宗的关键源头。">
+    <div class="topic-head">
+      <div class="topic-mark">08</div>
+      <div>
+        <div class="topic-kicker">必选 · 佛教历史文化专题</div>
+        <h2>佛教东渡日本：鉴真、空海与日本佛教</h2>
+        <p>佛教入日不是一次单向“传教”，而是东亚海上交通、国家治理、僧侣求法与文化再造共同推动的历史进程。鉴真带去戒律制度，空海从唐代长安带回密教经典、曼荼罗、法具与仪轨，并在日本重新组织、发展为真言宗，二人改变了日本佛教的形态。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/08-1.png" data-topic="佛教东渡日本：鉴真、空海与日本佛教" data-title="风暴海上鉴真第六次东渡" data-desc="苍茫东海占据画面主体，巨浪翻卷，乌云中透出一束微弱金光。年迈失明的鉴真身披唐代僧衣，端坐在遣唐使船的舱前，面容平静而坚毅，身旁弟子护持经卷、戒本、药箱与法器。船帆在风雨中绷紧，远处隐约可见日本海岸的晨光。画面以深蓝灰海浪、冷白浪花和温暖佛光形成强烈对比，表现六次东渡终于抵达前的危险、承担与信念。">
+            <img src="assets/story-images/08-1.png" alt="风暴海上鉴真第六次东渡" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">中国水墨 · 场景 1</div>
+            <h3>风暴海上鉴真第六次东渡</h3>
+            <p>苍茫东海占据画面主体，巨浪翻卷，乌云中透出一束微弱金光。年迈失明的鉴真身披唐代僧衣，端坐在遣唐使船的舱前，面容平静而坚毅，身旁弟子护持经卷、戒本、药箱与法器。船帆在风雨中绷紧，远处隐约可见日本海岸的晨光。画面以深蓝灰海浪、冷白浪花和温暖佛光形成强烈对比，表现六次东渡终于抵达前的危险、承担与信念。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/08-2.png" data-topic="佛教东渡日本：鉴真、空海与日本佛教" data-title="东大寺戒坛上的日本佛教立戒" data-desc="奈良东大寺的宏阔殿堂内，戒坛庄严设立，香烟在金色佛像前缓缓升起。鉴真坐于坛上为天皇、皇族与僧尼授戒，弟子分列两侧，手持戒本与供具。殿内木构梁柱高大深沉，朱红、金黄与墨黑交织，窗外透入清晨光线，照亮跪坐受戒的人群。构图突出戒坛中心与四周僧团秩序，表现日本佛教从崇奉佛力走向制度化僧团的历史时刻。">
+            <img src="assets/story-images/08-2.png" alt="东大寺戒坛上的日本佛教立戒" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 2</div>
+            <h3>东大寺戒坛上的日本佛教立戒</h3>
+            <p>奈良东大寺的宏阔殿堂内，戒坛庄严设立，香烟在金色佛像前缓缓升起。鉴真坐于坛上为天皇、皇族与僧尼授戒，弟子分列两侧，手持戒本与供具。殿内木构梁柱高大深沉，朱红、金黄与墨黑交织，窗外透入清晨光线，照亮跪坐受戒的人群。构图突出戒坛中心与四周僧团秩序，表现日本佛教从崇奉佛力走向制度化僧团的历史时刻。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/08-3.png" data-topic="佛教东渡日本：鉴真、空海与日本佛教" data-title="青龙寺灌顶与真言密教东传" data-desc="长安青龙寺的密教殿堂内，壁上展开胎藏界与金刚界曼荼罗，烛火映照金色法具与彩绘幡幢。青年空海跪坐受灌顶，惠果阿阇梨立于坛前传法，金刚杵、铃、法水与经卷陈列在低案上。殿外可见长安夜色与寺院轮廓，室内色彩以朱红、孔雀蓝、金色和深紫为主，表现空海获得密教传承，后来在日本组织、发展为真言宗的关键源头。">
+            <img src="assets/story-images/08-3.png" alt="青龙寺灌顶与真言密教东传" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 3</div>
+            <h3>青龙寺灌顶与真言密教东传</h3>
+            <p>长安青龙寺的密教殿堂内，壁上展开胎藏界与金刚界曼荼罗，烛火映照金色法具与彩绘幡幢。青年空海跪坐受灌顶，惠果阿阇梨立于坛前传法，金刚杵、铃、法水与经卷陈列在低案上。殿外可见长安夜色与寺院轮廓，室内色彩以朱红、孔雀蓝、金色和深紫为主，表现空海获得密教传承，后来在日本组织、发展为真言宗的关键源头。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-09" data-type="可选" data-search="阿底峡尊者与藏传佛教复兴 阿底峡尊者与藏传佛教复兴 阿底峡尊者入藏，不只是一次高僧远行，更是藏传佛教后弘期的关键转折。他以戒律、菩提心和修行次第重整佛法，深刻影响噶当派与后来的格鲁派。 喜马拉雅风雪中迎请阿底峡入藏 辽阔的喜马拉雅山口被风雪笼罩，远处雪峰在破云金光中显现。年近六十的阿底峡身披印度僧衣与厚重披毡，骑马或由随行者护持前行，神情宁静而坚定。藏地使者与那措译师携带经卷、供养金袋和法器，队伍在陡峭山路上艰难行进，前方只有经幡、山口驿道、帐篷或小型寺院剪影，不出现后世大型宫殿建筑群。 酥油灯下写成《菩提道灯论》 藏地寺院的经堂夜色深沉，低案上点着一排酥油灯，灯光照亮贝叶经、藏文稿纸、墨笔与摊开的经卷。阿底峡端坐案前书写《菩提道灯论》，身旁弟子与译师静听记录，画面中央可用三层阶梯或三道光路象征下士、中士、上士的修行次第。背景墙上悬挂曼荼罗与佛像，窗外隐约可见雪山月色。色彩以琥珀灯光、深蓝夜色、朱红法幡和金色法光为主，氛围安静、清明，像一盏灯把混乱的修行道路照出秩序。 热振寺初建与噶当派传承展开 清晨的西藏山谷中，热振寺初建的殿宇坐落在山坡与林地之间，屋顶和白墙被柔和阳光照亮。仲敦巴站在寺院广场中央，手捧经卷向年轻僧众传授阿底峡教法，僧人整齐列坐，身旁摆放戒本、经函与供灯。远处可见雪山、溪流和飘动经幡，天空澄净开阔。构图从前景的经卷与酥油灯引向中景的传法场面，再延伸到远方雪域，表现阿底峡圆寂后，戒律、菩提心与道次第在藏地转化为可持续宗派传统。">
+    <div class="topic-head">
+      <div class="topic-mark">09</div>
+      <div>
+        <div class="topic-kicker">可选 · 佛教历史文化专题</div>
+        <h2>阿底峡尊者与藏传佛教复兴</h2>
+        <p>阿底峡尊者入藏，不只是一次高僧远行，更是藏传佛教后弘期的关键转折。他以戒律、菩提心和修行次第重整佛法，深刻影响噶当派与后来的格鲁派。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/09-1.png" data-topic="阿底峡尊者与藏传佛教复兴" data-title="喜马拉雅风雪中迎请阿底峡入藏" data-desc="辽阔的喜马拉雅山口被风雪笼罩，远处雪峰在破云金光中显现。年近六十的阿底峡身披印度僧衣与厚重披毡，骑马或由随行者护持前行，神情宁静而坚定。藏地使者与那措译师携带经卷、供养金袋和法器，队伍在陡峭山路上艰难行进，前方只有经幡、山口驿道、帐篷或小型寺院剪影，不出现后世大型宫殿建筑群。">
+            <img src="assets/story-images/09-1.png" alt="喜马拉雅风雪中迎请阿底峡入藏" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">唐卡 · 场景 1</div>
+            <h3>喜马拉雅风雪中迎请阿底峡入藏</h3>
+            <p>辽阔的喜马拉雅山口被风雪笼罩，远处雪峰在破云金光中显现。年近六十的阿底峡身披印度僧衣与厚重披毡，骑马或由随行者护持前行，神情宁静而坚定。藏地使者与那措译师携带经卷、供养金袋和法器，队伍在陡峭山路上艰难行进，前方只有经幡、山口驿道、帐篷或小型寺院剪影，不出现后世大型宫殿建筑群。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/09-2.png" data-topic="阿底峡尊者与藏传佛教复兴" data-title="酥油灯下写成《菩提道灯论》" data-desc="藏地寺院的经堂夜色深沉，低案上点着一排酥油灯，灯光照亮贝叶经、藏文稿纸、墨笔与摊开的经卷。阿底峡端坐案前书写《菩提道灯论》，身旁弟子与译师静听记录，画面中央可用三层阶梯或三道光路象征下士、中士、上士的修行次第。背景墙上悬挂曼荼罗与佛像，窗外隐约可见雪山月色。色彩以琥珀灯光、深蓝夜色、朱红法幡和金色法光为主，氛围安静、清明，像一盏灯把混乱的修行道路照出秩序。">
+            <img src="assets/story-images/09-2.png" alt="酥油灯下写成《菩提道灯论》" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 2</div>
+            <h3>酥油灯下写成《菩提道灯论》</h3>
+            <p>藏地寺院的经堂夜色深沉，低案上点着一排酥油灯，灯光照亮贝叶经、藏文稿纸、墨笔与摊开的经卷。阿底峡端坐案前书写《菩提道灯论》，身旁弟子与译师静听记录，画面中央可用三层阶梯或三道光路象征下士、中士、上士的修行次第。背景墙上悬挂曼荼罗与佛像，窗外隐约可见雪山月色。色彩以琥珀灯光、深蓝夜色、朱红法幡和金色法光为主，氛围安静、清明，像一盏灯把混乱的修行道路照出秩序。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/09-3.png" data-topic="阿底峡尊者与藏传佛教复兴" data-title="热振寺初建与噶当派传承展开" data-desc="清晨的西藏山谷中，热振寺初建的殿宇坐落在山坡与林地之间，屋顶和白墙被柔和阳光照亮。仲敦巴站在寺院广场中央，手捧经卷向年轻僧众传授阿底峡教法，僧人整齐列坐，身旁摆放戒本、经函与供灯。远处可见雪山、溪流和飘动经幡，天空澄净开阔。构图从前景的经卷与酥油灯引向中景的传法场面，再延伸到远方雪域，表现阿底峡圆寂后，戒律、菩提心与道次第在藏地转化为可持续宗派传统。">
+            <img src="assets/story-images/09-3.png" alt="热振寺初建与噶当派传承展开" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 3</div>
+            <h3>热振寺初建与噶当派传承展开</h3>
+            <p>清晨的西藏山谷中，热振寺初建的殿宇坐落在山坡与林地之间，屋顶和白墙被柔和阳光照亮。仲敦巴站在寺院广场中央，手捧经卷向年轻僧众传授阿底峡教法，僧人整齐列坐，身旁摆放戒本、经函与供灯。远处可见雪山、溪流和飘动经幡，天空澄净开阔。构图从前景的经卷与酥油灯引向中景的传法场面，再延伸到远方雪域，表现阿底峡圆寂后，戒律、菩提心与道次第在藏地转化为可持续宗派传统。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-10" data-type="可选" data-search="敦煌莫高窟：沙漠中的佛教艺术宝库 沙漠中的佛教艺术宝库 莫高窟不只是“千佛洞”，更是一部刻在沙漠崖壁上的佛教艺术史、丝路交流史与中国中古社会图像档案。 黄沙崖壁前的莫高窟全景 夕阳下的鸣沙山东麓、宕泉河西岸，金色沙丘、灰黄戈壁与河谷地带形成辽阔背景，崖壁上一排排洞窟沿山体展开，木构只保留第96窟九层楼等有限窟檐，不夸张成大型圣城楼阁。远处丝路商旅的骆驼队缓缓经过，僧侣、工匠和供养人向洞窟方向行进，整体表现莫高窟作为沙漠中佛教艺术宝库和丝路交汇点的宏大气象。 飞天环绕的洞窟礼佛空间 幽深洞窟内，中央佛陀彩塑端坐佛龛，菩萨、弟子、天王和力士分列两侧，四壁与窟顶布满经变画、供养人、莲花纹样和飘带飞天。飞天手捧花盘、反弹琵琶，在壁面上回旋，衣带翻卷使静止墙壁产生音乐般的流动感。低处香烟与柔和灯光照亮佛像面容，金色、朱红、孔雀蓝、石绿和土褐交织，氛围庄严、华美而有生命力，表现建筑、雕塑与绘画合一的敦煌佛教艺术空间。 藏经洞开启的震动时刻 第16窟甬道旁，狭小的第17窟藏经洞被重新打开，昏黄灯火照见层层堆叠的写本、印本、绢画、纸画、织物和经卷。洞口处一位守护僧人与学者俯身查看文献，脸上既有惊异也有沉重；文物流散只用远处模糊卷轴、地图线索与暗影轮廓象征，不出现清晰现代博物馆或展厅。">
+    <div class="topic-head">
+      <div class="topic-mark">10</div>
+      <div>
+        <div class="topic-kicker">可选 · 佛教历史文化专题</div>
+        <h2>敦煌莫高窟：沙漠中的佛教艺术宝库</h2>
+        <p>莫高窟不只是“千佛洞”，更是一部刻在沙漠崖壁上的佛教艺术史、丝路交流史与中国中古社会图像档案。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/10-1.png" data-topic="敦煌莫高窟：沙漠中的佛教艺术宝库" data-title="黄沙崖壁前的莫高窟全景" data-desc="夕阳下的鸣沙山东麓、宕泉河西岸，金色沙丘、灰黄戈壁与河谷地带形成辽阔背景，崖壁上一排排洞窟沿山体展开，木构只保留第96窟九层楼等有限窟檐，不夸张成大型圣城楼阁。远处丝路商旅的骆驼队缓缓经过，僧侣、工匠和供养人向洞窟方向行进，整体表现莫高窟作为沙漠中佛教艺术宝库和丝路交汇点的宏大气象。">
+            <img src="assets/story-images/10-1.png" alt="黄沙崖壁前的莫高窟全景" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 1</div>
+            <h3>黄沙崖壁前的莫高窟全景</h3>
+            <p>夕阳下的鸣沙山东麓、宕泉河西岸，金色沙丘、灰黄戈壁与河谷地带形成辽阔背景，崖壁上一排排洞窟沿山体展开，木构只保留第96窟九层楼等有限窟檐，不夸张成大型圣城楼阁。远处丝路商旅的骆驼队缓缓经过，僧侣、工匠和供养人向洞窟方向行进，整体表现莫高窟作为沙漠中佛教艺术宝库和丝路交汇点的宏大气象。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/10-2.png" data-topic="敦煌莫高窟：沙漠中的佛教艺术宝库" data-title="飞天环绕的洞窟礼佛空间" data-desc="幽深洞窟内，中央佛陀彩塑端坐佛龛，菩萨、弟子、天王和力士分列两侧，四壁与窟顶布满经变画、供养人、莲花纹样和飘带飞天。飞天手捧花盘、反弹琵琶，在壁面上回旋，衣带翻卷使静止墙壁产生音乐般的流动感。低处香烟与柔和灯光照亮佛像面容，金色、朱红、孔雀蓝、石绿和土褐交织，氛围庄严、华美而有生命力，表现建筑、雕塑与绘画合一的敦煌佛教艺术空间。">
+            <img src="assets/story-images/10-2.png" alt="飞天环绕的洞窟礼佛空间" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 2</div>
+            <h3>飞天环绕的洞窟礼佛空间</h3>
+            <p>幽深洞窟内，中央佛陀彩塑端坐佛龛，菩萨、弟子、天王和力士分列两侧，四壁与窟顶布满经变画、供养人、莲花纹样和飘带飞天。飞天手捧花盘、反弹琵琶，在壁面上回旋，衣带翻卷使静止墙壁产生音乐般的流动感。低处香烟与柔和灯光照亮佛像面容，金色、朱红、孔雀蓝、石绿和土褐交织，氛围庄严、华美而有生命力，表现建筑、雕塑与绘画合一的敦煌佛教艺术空间。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/10-3.png" data-topic="敦煌莫高窟：沙漠中的佛教艺术宝库" data-title="藏经洞开启的震动时刻" data-desc="第16窟甬道旁，狭小的第17窟藏经洞被重新打开，昏黄灯火照见层层堆叠的写本、印本、绢画、纸画、织物和经卷。洞口处一位守护僧人与学者俯身查看文献，脸上既有惊异也有沉重；文物流散只用远处模糊卷轴、地图线索与暗影轮廓象征，不出现清晰现代博物馆或展厅。">
+            <img src="assets/story-images/10-3.png" alt="藏经洞开启的震动时刻" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 3</div>
+            <h3>藏经洞开启的震动时刻</h3>
+            <p>第16窟甬道旁，狭小的第17窟藏经洞被重新打开，昏黄灯火照见层层堆叠的写本、印本、绢画、纸画、织物和经卷。洞口处一位守护僧人与学者俯身查看文献，脸上既有惊异也有沉重；文物流散只用远处模糊卷轴、地图线索与暗影轮廓象征，不出现清晰现代博物馆或展厅。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-11" data-type="可选" data-search="宗喀巴与格鲁派的兴起 宗喀巴与格鲁派的兴起 宗喀巴以戒律、次第与显密并重重塑藏传佛教传统。格鲁派的兴起，既是一次宗教思想整理，也是一场寺院制度与社会秩序的重建。 少年宗喀巴赴卫藏求法 辽阔高原的清晨，年轻的宗喀巴身披僧衣，背负经卷与行囊，沿着雪山与草原之间的道路前往卫藏深造。画面前景是孤身行走的求法者，身后有安多高原、远处雪峰、牧队、小型驿站或低矮寺院剪影和稀薄晨雾；不出现布达拉宫式宏大宫殿。 1409年拉萨大昭寺祈愿法会 拉萨大昭寺前，成千上万僧众与信众汇聚参加盛大的祈愿法会。宗喀巴位于画面中心偏高处，戴黄帽、端坐讲法或主持仪式，周围是整齐排列的僧众、经幡、供灯、法器与施主队伍；大昭寺金顶在阳光下发亮，红、金、藏蓝与白色哈达交织，形成公开而庄重的历史亮相。 甘丹寺与格鲁派寺院制度成形 山坡上的甘丹寺初具规模，金顶殿堂、白墙僧舍与盘旋山路层层展开，象征格鲁派从个人学说变成可传承的寺院制度。前景中僧人正在辩经、抄写经论、整队入殿；远景以半透明的方式呈现哲蚌寺、色拉寺的轮廓，暗示拉萨三大寺网络逐渐形成。画面秩序严整，色彩明亮而厚重，突出教育、戒律与组织中心的力量。">
+    <div class="topic-head">
+      <div class="topic-mark">11</div>
+      <div>
+        <div class="topic-kicker">可选 · 佛教历史文化专题</div>
+        <h2>宗喀巴与格鲁派的兴起</h2>
+        <p>宗喀巴以戒律、次第与显密并重重塑藏传佛教传统。格鲁派的兴起，既是一次宗教思想整理，也是一场寺院制度与社会秩序的重建。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/11-1.png" data-topic="宗喀巴与格鲁派的兴起" data-title="少年宗喀巴赴卫藏求法" data-desc="辽阔高原的清晨，年轻的宗喀巴身披僧衣，背负经卷与行囊，沿着雪山与草原之间的道路前往卫藏深造。画面前景是孤身行走的求法者，身后有安多高原、远处雪峰、牧队、小型驿站或低矮寺院剪影和稀薄晨雾；不出现布达拉宫式宏大宫殿。">
+            <img src="assets/story-images/11-1.png" alt="少年宗喀巴赴卫藏求法" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 1</div>
+            <h3>少年宗喀巴赴卫藏求法</h3>
+            <p>辽阔高原的清晨，年轻的宗喀巴身披僧衣，背负经卷与行囊，沿着雪山与草原之间的道路前往卫藏深造。画面前景是孤身行走的求法者，身后有安多高原、远处雪峰、牧队、小型驿站或低矮寺院剪影和稀薄晨雾；不出现布达拉宫式宏大宫殿。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/11-2.png" data-topic="宗喀巴与格鲁派的兴起" data-title="1409年拉萨大昭寺祈愿法会" data-desc="拉萨大昭寺前，成千上万僧众与信众汇聚参加盛大的祈愿法会。宗喀巴位于画面中心偏高处，戴黄帽、端坐讲法或主持仪式，周围是整齐排列的僧众、经幡、供灯、法器与施主队伍；大昭寺金顶在阳光下发亮，红、金、藏蓝与白色哈达交织，形成公开而庄重的历史亮相。">
+            <img src="assets/story-images/11-2.png" alt="1409年拉萨大昭寺祈愿法会" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">唐卡 · 场景 2</div>
+            <h3>1409年拉萨大昭寺祈愿法会</h3>
+            <p>拉萨大昭寺前，成千上万僧众与信众汇聚参加盛大的祈愿法会。宗喀巴位于画面中心偏高处，戴黄帽、端坐讲法或主持仪式，周围是整齐排列的僧众、经幡、供灯、法器与施主队伍；大昭寺金顶在阳光下发亮，红、金、藏蓝与白色哈达交织，形成公开而庄重的历史亮相。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/11-3.png" data-topic="宗喀巴与格鲁派的兴起" data-title="甘丹寺与格鲁派寺院制度成形" data-desc="山坡上的甘丹寺初具规模，金顶殿堂、白墙僧舍与盘旋山路层层展开，象征格鲁派从个人学说变成可传承的寺院制度。前景中僧人正在辩经、抄写经论、整队入殿；远景以半透明的方式呈现哲蚌寺、色拉寺的轮廓，暗示拉萨三大寺网络逐渐形成。画面秩序严整，色彩明亮而厚重，突出教育、戒律与组织中心的力量。">
+            <img src="assets/story-images/11-3.png" alt="甘丹寺与格鲁派寺院制度成形" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">敦煌壁画 · 场景 3</div>
+            <h3>甘丹寺与格鲁派寺院制度成形</h3>
+            <p>山坡上的甘丹寺初具规模，金顶殿堂、白墙僧舍与盘旋山路层层展开，象征格鲁派从个人学说变成可传承的寺院制度。前景中僧人正在辩经、抄写经论、整队入殿；远景以半透明的方式呈现哲蚌寺、色拉寺的轮廓，暗示拉萨三大寺网络逐渐形成。画面秩序严整，色彩明亮而厚重，突出教育、戒律与组织中心的力量。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-12" data-type="可选" data-search="佛教与儒学、道教的碰撞与融合 佛教与儒学、道教的碰撞与融合 佛教传入中国后，与儒学、道教既有冲突，也有互相吸收。三教关系的历史，不是简单合一，而是在伦理、心性、制度与民间生活中不断重组。 剃发出家与儒家礼制的辩难 汉魏时期的朝堂或士族厅堂内，一位初入中国的佛教僧人剃发着袈裟，手持经卷，面对儒生、官员与家族长者的质疑。画面左侧是端坐的儒者、祖先牌位、竹简和礼器，象征孝道、宗族与国家秩序；右侧是僧人、香烟与梵文经卷，象征外来佛法。光线从高窗斜照进来，在两组人物之间形成明暗分界，氛围紧张而庄重，表现佛教初传时围绕孝亲、剃发、出家和礼制的第一次文化碰撞。 竹林清谈中的格义与般若 魏晋南北朝的山林雅集里，士人围坐竹林溪畔清谈，案上同时摊开《老子》《庄子》竹简与佛经卷轴。画面中央，一位僧人与玄学士人以手势讨论“空”“无”“自然”“涅槃”等概念，背景有云雾、松石和远处寺塔。色彩以青绿、墨黑、米白和淡金为主，氛围清虚、开放又带着思想交锋的张力，体现佛教借老庄语言进入中国士人世界，同时逐渐建立自身义理表达。 三教同源的民间庙会 宋元明清时期的民间庙会中，一座复合式庙宇前人群往来，空间里同时可见佛像、道教神像、儒家圣贤牌位与祖先供桌。前景有士人捧书、僧人诵经、道士执法器、百姓上香祈福与家族祭拜；远处灯笼、经幡、香炉、斋醮坛和劝善文字交错出现。整体构图热闹而有秩序，红、金、青绿、烟灰色交织，表现三教并非边界消失，而是在国家伦理、生命修养与民间需求中形成互补共处的精神景观。">
+    <div class="topic-head">
+      <div class="topic-mark">12</div>
+      <div>
+        <div class="topic-kicker">可选 · 佛教历史文化专题</div>
+        <h2>佛教与儒学、道教的碰撞与融合</h2>
+        <p>佛教传入中国后，与儒学、道教既有冲突，也有互相吸收。三教关系的历史，不是简单合一，而是在伦理、心性、制度与民间生活中不断重组。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/12-1.png" data-topic="佛教与儒学、道教的碰撞与融合" data-title="剃发出家与儒家礼制的辩难" data-desc="汉魏时期的朝堂或士族厅堂内，一位初入中国的佛教僧人剃发着袈裟，手持经卷，面对儒生、官员与家族长者的质疑。画面左侧是端坐的儒者、祖先牌位、竹简和礼器，象征孝道、宗族与国家秩序；右侧是僧人、香烟与梵文经卷，象征外来佛法。光线从高窗斜照进来，在两组人物之间形成明暗分界，氛围紧张而庄重，表现佛教初传时围绕孝亲、剃发、出家和礼制的第一次文化碰撞。">
+            <img src="assets/story-images/12-1.png" alt="剃发出家与儒家礼制的辩难" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 1</div>
+            <h3>剃发出家与儒家礼制的辩难</h3>
+            <p>汉魏时期的朝堂或士族厅堂内，一位初入中国的佛教僧人剃发着袈裟，手持经卷，面对儒生、官员与家族长者的质疑。画面左侧是端坐的儒者、祖先牌位、竹简和礼器，象征孝道、宗族与国家秩序；右侧是僧人、香烟与梵文经卷，象征外来佛法。光线从高窗斜照进来，在两组人物之间形成明暗分界，氛围紧张而庄重，表现佛教初传时围绕孝亲、剃发、出家和礼制的第一次文化碰撞。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/12-2.png" data-topic="佛教与儒学、道教的碰撞与融合" data-title="竹林清谈中的格义与般若" data-desc="魏晋南北朝的山林雅集里，士人围坐竹林溪畔清谈，案上同时摊开《老子》《庄子》竹简与佛经卷轴。画面中央，一位僧人与玄学士人以手势讨论“空”“无”“自然”“涅槃”等概念，背景有云雾、松石和远处寺塔。色彩以青绿、墨黑、米白和淡金为主，氛围清虚、开放又带着思想交锋的张力，体现佛教借老庄语言进入中国士人世界，同时逐渐建立自身义理表达。">
+            <img src="assets/story-images/12-2.png" alt="竹林清谈中的格义与般若" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">中国水墨 · 场景 2</div>
+            <h3>竹林清谈中的格义与般若</h3>
+            <p>魏晋南北朝的山林雅集里，士人围坐竹林溪畔清谈，案上同时摊开《老子》《庄子》竹简与佛经卷轴。画面中央，一位僧人与玄学士人以手势讨论“空”“无”“自然”“涅槃”等概念，背景有云雾、松石和远处寺塔。色彩以青绿、墨黑、米白和淡金为主，氛围清虚、开放又带着思想交锋的张力，体现佛教借老庄语言进入中国士人世界，同时逐渐建立自身义理表达。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/12-3.png" data-topic="佛教与儒学、道教的碰撞与融合" data-title="三教同源的民间庙会" data-desc="宋元明清时期的民间庙会中，一座复合式庙宇前人群往来，空间里同时可见佛像、道教神像、儒家圣贤牌位与祖先供桌。前景有士人捧书、僧人诵经、道士执法器、百姓上香祈福与家族祭拜；远处灯笼、经幡、香炉、斋醮坛和劝善文字交错出现。整体构图热闹而有秩序，红、金、青绿、烟灰色交织，表现三教并非边界消失，而是在国家伦理、生命修养与民间需求中形成互补共处的精神景观。">
+            <img src="assets/story-images/12-3.png" alt="三教同源的民间庙会" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 3</div>
+            <h3>三教同源的民间庙会</h3>
+            <p>宋元明清时期的民间庙会中，一座复合式庙宇前人群往来，空间里同时可见佛像、道教神像、儒家圣贤牌位与祖先供桌。前景有士人捧书、僧人诵经、道士执法器、百姓上香祈福与家族祭拜；远处灯笼、经幡、香炉、斋醮坛和劝善文字交错出现。整体构图热闹而有秩序，红、金、青绿、烟灰色交织，表现三教并非边界消失，而是在国家伦理、生命修养与民间需求中形成互补共处的精神景观。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+  <section class="topic-section" id="topic-13" data-type="可选" data-search="近代佛教复兴运动 近代佛教复兴运动 近代佛教复兴运动，是中国佛教在内忧外患、思想转型与现代制度冲击中展开的一次自我更新。它以刻经、兴学、组织改革和“人生佛教”为核心，重塑了佛教与社会、文化、教育之间的关系。 金陵刻经处的灯火 晚清南京的金陵刻经处内，木质书案上铺满经卷、雕版和校勘纸页，几位居士与僧人围坐在油灯下核对佛典。画面前景是带有细密反刻文字的木刻经版，手边有毛笔、砚台和线装书；背景可见高高堆叠的经书架与窗外微暗的江南夜色。整体以暖金灯火与深褐木色为主，营造在动荡时代中重建佛教知识根基的沉静而坚毅氛围。 武昌佛学院的新式课堂 民国时期的武昌佛学院讲堂中，太虚大师站在讲台前讲授佛教改革与人生佛教，台下年轻僧人与居士学生整齐听课、记笔记。画面结合传统佛教元素与现代教育场景：墙上挂有黑板和课程表，窗边有晨光照入，书桌上摆放佛典、期刊与钢笔。色彩清朗明亮，人物神情专注，表现佛教人才培养从寺院师徒传承走向学院化、公共化的历史转折。 人生佛教走向人间 一座近代城市街巷与寺院山门相连，僧人与居士从寺院走向人群：有人讲学，有人分发佛教刊物，有人扶助战乱中的老人和孩童。远处有报刊社、学校和飘动的旗帜，暗示公共舆论、教育与社会变革。画面中心以柔和光线照亮僧俗共同前行的队伍，色彩在灰蓝时代背景中加入温暖金色，表现慈悲、智慧与社会责任在现代中国重新找到表达。">
+    <div class="topic-head">
+      <div class="topic-mark">13</div>
+      <div>
+        <div class="topic-kicker">可选 · 佛教历史文化专题</div>
+        <h2>近代佛教复兴运动</h2>
+        <p>近代佛教复兴运动，是中国佛教在内忧外患、思想转型与现代制度冲击中展开的一次自我更新。它以刻经、兴学、组织改革和“人生佛教”为核心，重塑了佛教与社会、文化、教育之间的关系。</p>
+      </div>
+    </div>
+    <div class="scene-grid">
+      
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/13-1.png" data-topic="近代佛教复兴运动" data-title="金陵刻经处的灯火" data-desc="晚清南京的金陵刻经处内，木质书案上铺满经卷、雕版和校勘纸页，几位居士与僧人围坐在油灯下核对佛典。画面前景是带有细密反刻文字的木刻经版，手边有毛笔、砚台和线装书；背景可见高高堆叠的经书架与窗外微暗的江南夜色。整体以暖金灯火与深褐木色为主，营造在动荡时代中重建佛教知识根基的沉静而坚毅氛围。">
+            <img src="assets/story-images/13-1.png" alt="金陵刻经处的灯火" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">写实油画 · 场景 1</div>
+            <h3>金陵刻经处的灯火</h3>
+            <p>晚清南京的金陵刻经处内，木质书案上铺满经卷、雕版和校勘纸页，几位居士与僧人围坐在油灯下核对佛典。画面前景是带有细密反刻文字的木刻经版，手边有毛笔、砚台和线装书；背景可见高高堆叠的经书架与窗外微暗的江南夜色。整体以暖金灯火与深褐木色为主，营造在动荡时代中重建佛教知识根基的沉静而坚毅氛围。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/13-2.png" data-topic="近代佛教复兴运动" data-title="武昌佛学院的新式课堂" data-desc="民国时期的武昌佛学院讲堂中，太虚大师站在讲台前讲授佛教改革与人生佛教，台下年轻僧人与居士学生整齐听课、记笔记。画面结合传统佛教元素与现代教育场景：墙上挂有黑板和课程表，窗边有晨光照入，书桌上摆放佛典、期刊与钢笔。色彩清朗明亮，人物神情专注，表现佛教人才培养从寺院师徒传承走向学院化、公共化的历史转折。">
+            <img src="assets/story-images/13-2.png" alt="武昌佛学院的新式课堂" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">数字艺术 · 场景 2</div>
+            <h3>武昌佛学院的新式课堂</h3>
+            <p>民国时期的武昌佛学院讲堂中，太虚大师站在讲台前讲授佛教改革与人生佛教，台下年轻僧人与居士学生整齐听课、记笔记。画面结合传统佛教元素与现代教育场景：墙上挂有黑板和课程表，窗边有晨光照入，书桌上摆放佛典、期刊与钢笔。色彩清朗明亮，人物神情专注，表现佛教人才培养从寺院师徒传承走向学院化、公共化的历史转折。</p>
+          </div>
+        </article>
+        <article class="scene-card">
+          <button class="image-button" type="button" data-image="assets/story-images/13-3.png" data-topic="近代佛教复兴运动" data-title="人生佛教走向人间" data-desc="一座近代城市街巷与寺院山门相连，僧人与居士从寺院走向人群：有人讲学，有人分发佛教刊物，有人扶助战乱中的老人和孩童。远处有报刊社、学校和飘动的旗帜，暗示公共舆论、教育与社会变革。画面中心以柔和光线照亮僧俗共同前行的队伍，色彩在灰蓝时代背景中加入温暖金色，表现慈悲、智慧与社会责任在现代中国重新找到表达。">
+            <img src="assets/story-images/13-3.png" alt="人生佛教走向人间" loading="lazy">
+          </button>
+          <div class="scene-copy">
+            <div class="scene-style">中国水墨 · 场景 3</div>
+            <h3>人生佛教走向人间</h3>
+            <p>一座近代城市街巷与寺院山门相连，僧人与居士从寺院走向人群：有人讲学，有人分发佛教刊物，有人扶助战乱中的老人和孩童。远处有报刊社、学校和飘动的旗帜，暗示公共舆论、教育与社会变革。画面中心以柔和光线照亮僧俗共同前行的队伍，色彩在灰蓝时代背景中加入温暖金色，表现慈悲、智慧与社会责任在现代中国重新找到表达。</p>
+          </div>
+        </article>
+    </div>
+  </section>
+    </section>
+  </main>
+
+  <footer>莲境图谱 · 佛教历史文化影像馆。图像用于文化学习与艺术欣赏，历史细节发布引用前建议结合文章与来源复核。</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <div class="lightbox-panel">
+      <img id="lightbox-image" alt="">
+      <div class="lightbox-copy">
+        <span id="lightbox-topic"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sections = Array.from(document.querySelectorAll(".topic-section"));
+    const search = document.getElementById("search");
+    const typeFilters = document.getElementById("type-filters");
+    let activeType = "全部";
+
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      sections.forEach((section) => {
+        const typeMatch = activeType === "全部" || section.dataset.type === activeType;
+        const searchMatch = !query || section.dataset.search.toLowerCase().includes(query);
+        section.hidden = !(typeMatch && searchMatch);
+      });
+    }
+
+    search.addEventListener("input", applyFilters);
+    typeFilters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-type]");
+      if (!button) return;
+      activeType = button.dataset.type;
+      typeFilters.querySelectorAll("button").forEach((item) => item.classList.toggle("active", item === button));
+      applyFilters();
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxTopic = document.getElementById("lightbox-topic");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxDesc = document.getElementById("lightbox-desc");
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest(".image-button");
+      if (button) {
+        lightboxImage.src = button.dataset.image;
+        lightboxImage.alt = button.dataset.title;
+        lightboxTopic.textContent = button.dataset.topic;
+        lightboxTitle.textContent = button.dataset.title;
+        lightboxDesc.textContent = button.dataset.desc;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      }
+      if (event.target === lightbox || event.target.closest(".close")) {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImage.removeAttribute("src");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImage.removeAttribute("src");
+      }
+    });
+  </script>
+</body>
+</html>

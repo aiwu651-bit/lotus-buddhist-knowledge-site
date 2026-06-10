@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: lotus-buddhist-knowledge-site
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22

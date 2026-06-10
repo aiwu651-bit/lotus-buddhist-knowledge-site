@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>莲境图谱｜佛教传统文化知识馆</title>
+  <meta name="description" content="以东方美学整理佛教传统文化知识图谱，从修行阶梯、宇宙世界观、净土菩萨、图像符号到佛教历史传播，适合收藏、阅读与分享。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #2b2117;
+      --muted: #756653;
+      --gold: #b17b2a;
+      --gold-deep: #8c5d1d;
+      --paper: #f8f1e4;
+      --paper-soft: #fffaf0;
+      --line: rgba(147, 111, 54, .24);
+      --shadow: 0 18px 44px rgba(77, 48, 21, .12);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 16% 10%, rgba(197, 154, 84, .20), transparent 30%),
+        linear-gradient(180deg, #fffdf8 0%, #f5ecdc 52%, #fffaf0 100%);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1220px, calc(100vw - 48px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 251, 244, .92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 74px;
+      display: grid;
+      grid-template-columns: 260px 1fr auto;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lotus {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(177, 123, 42, .48);
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: var(--gold-deep);
+      font-family: var(--serif);
+      font-size: 22px;
+    }
+    .brand strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 25px;
+      letter-spacing: .08em;
+      font-weight: 500;
+    }
+    .brand span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: clamp(22px, 4vw, 62px);
+      color: #4c3a26;
+      font-size: 15px;
+    }
+    .links a {
+      padding: 26px 0 23px;
+      border-bottom: 2px solid transparent;
+    }
+    .links a:hover { border-color: var(--gold); color: var(--gold-deep); }
+    .nav-cta, .primary, .ghost {
+      border: 1px solid rgba(177, 123, 42, .48);
+      border-radius: 6px;
+      padding: 12px 24px;
+      background: linear-gradient(180deg, #c69039, #9a661f);
+      color: #fffaf0;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(132, 83, 25, .18);
+      cursor: pointer;
+    }
+    .ghost {
+      background: rgba(255, 250, 240, .42);
+      color: #6d4a1f;
+      box-shadow: none;
+    }
+    .hero {
+      min-height: 610px;
+      position: relative;
+      display: grid;
+      align-items: stretch;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(90deg, rgba(255, 248, 235, .96) 0%, rgba(255, 241, 209, .72) 33%, rgba(56, 35, 20, .12) 72%),
+        url("assets/posters/xhs-04-poster.jpg") center right 10% / auto 112% no-repeat,
+        linear-gradient(120deg, #f9ead1, #8f612d);
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 190px;
+      background: linear-gradient(180deg, transparent, rgba(71, 43, 18, .25));
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 92px 0 82px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--gold-deep);
+      font-family: var(--serif);
+      letter-spacing: .24em;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 0;
+      max-width: 660px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 6.4vw, 92px);
+      line-height: 1.1;
+      font-weight: 420;
+      letter-spacing: .02em;
+    }
+    .hero p.lead {
+      max-width: 560px;
+      margin: 28px 0 0;
+      color: #5e4c36;
+      font-size: 18px;
+      line-height: 2;
+    }
+    .hero-actions { display: flex; gap: 14px; margin-top: 34px; flex-wrap: wrap; }
+    .service-row {
+      transform: translateY(-38px);
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service {
+      display: grid;
+      grid-template-columns: 1fr 126px;
+      min-height: 150px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 252, 246, .94);
+      box-shadow: var(--shadow);
+    }
+    .service div { padding: 24px 18px 18px; }
+    .service strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .service p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .service img { width: 100%; height: 100%; object-fit: cover; }
+    .stats {
+      margin-top: -12px;
+      padding: 24px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(246, 232, 208, .72);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      text-align: center;
+    }
+    .stats strong {
+      display: block;
+      font-family: var(--serif);
+      color: var(--gold-deep);
+      font-size: 34px;
+      font-weight: 500;
+    }
+    .stats span { color: var(--muted); font-size: 14px; }
+    section { padding: 72px 0; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 56px);
+      font-weight: 420;
+    }
+    .section-head p {
+      max-width: 520px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--paper-soft);
+      box-shadow: var(--shadow);
+    }
+    .feature-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+    .feature-card div { padding: 18px; }
+    .feature-card span { color: var(--gold-deep); font-size: 13px; }
+    .feature-card h3 { margin: 7px 0 8px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .feature-card p { margin: 0; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .filters input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 252, 246, .92);
+      padding: 14px 16px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .filter-buttons button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 252, 246, .86);
+      color: #6f5637;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+    .filter-buttons button.active {
+      background: #9d6b25;
+      color: #fffaf0;
+      border-color: #9d6b25;
+    }
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .atlas-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 252, 246, .96);
+      box-shadow: 0 10px 30px rgba(77, 48, 21, .08);
+    }
+    .poster-button {
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #efe0c6;
+      cursor: zoom-in;
+      display: block;
+    }
+    .poster-button img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      transition: transform .28s ease, filter .28s ease;
+    }
+    .poster-button:hover img {
+      transform: scale(1.025);
+      filter: saturate(1.05) contrast(1.02);
+    }
+    .card-copy { padding: 18px; }
+    .card-kicker {
+      color: var(--gold-deep);
+      font-size: 12px;
+      letter-spacing: .12em;
+      margin-bottom: 8px;
+    }
+    .card-copy h3 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 25px;
+      font-weight: 500;
+    }
+    .card-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .card-tags span {
+      border-radius: 999px;
+      background: #f3e5ca;
+      color: #7a5526;
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+    .closing {
+      padding: 34px 0 54px;
+    }
+    .closing-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 22px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: linear-gradient(120deg, #fff6e5, #ecd7af);
+      padding: 28px 34px;
+      box-shadow: var(--shadow);
+    }
+    .closing-card h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 420;
+    }
+    .closing-card p { margin: 8px 0 0; color: var(--muted); }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      background: rgba(255, 250, 240, .86);
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      background: rgba(29, 20, 12, .82);
+      backdrop-filter: blur(12px);
+      padding: 28px;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox-panel {
+      width: min(1120px, 100%);
+      max-height: calc(100vh - 56px);
+      display: grid;
+      grid-template-columns: minmax(300px, 520px) 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .lightbox img {
+      width: 100%;
+      max-height: calc(100vh - 74px);
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 24px 78px rgba(0,0,0,.36);
+      background: #f4e5ca;
+    }
+    .lightbox-copy {
+      border: 1px solid rgba(221, 185, 124, .56);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fffaf0, #f2e2c6);
+      padding: 28px;
+      box-shadow: 0 24px 78px rgba(0,0,0,.24);
+    }
+    .lightbox-copy h3 {
+      margin: 0 0 16px;
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 420;
+    }
+    .lightbox-copy p { color: var(--muted); line-height: 1.9; font-size: 16px; }
+    .close {
+      position: fixed;
+      top: 22px;
+      right: 24px;
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(255, 250, 240, .94);
+      color: var(--ink);
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    @media (max-width: 980px) {
+      .nav { grid-template-columns: 1fr auto; }
+      .links { display: none; }
+      .hero { background-size: auto 90%; background-position: center bottom; }
+      .service-row, .stats-grid, .feature-grid, .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-head, .filters, .closing-card, .lightbox-panel { grid-template-columns: 1fr; }
+      .filter-buttons { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 1220px); }
+      .nav { height: 68px; }
+      .brand strong { font-size: 22px; }
+      .nav-cta { display: none; }
+      .hero { min-height: 620px; background-position: center bottom; }
+      .hero-inner { padding-top: 68px; }
+      h1 { font-size: 48px; }
+      .service-row, .stats-grid, .feature-grid, .atlas-grid { grid-template-columns: 1fr; }
+      .service { grid-template-columns: 1fr 112px; }
+      section { padding: 52px 0; }
+      .lightbox { padding: 16px; }
+      .lightbox-panel { overflow: auto; }
+      .lightbox img { max-height: 58vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="莲境图谱首页">
+        <span class="lotus">莲</span>
+        <span><strong>莲境图谱</strong><span>东方佛学 · 传统文化知识馆</span></span>
+      </a>
+      <div class="links">
+        <a href="#featured">精选图谱</a>
+        <a href="#atlas">全部典藏</a>
+        <a href="history-gallery.html">历史影像</a>
+        <a href="#categories">阅读路径</a>
+        <a href="#visit">开始浏览</a>
+      </div>
+      <a class="nav-cta" href="#atlas">进入图谱馆</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-inner">
+        <p class="eyebrow">佛教传统文化知识图谱</p>
+        <h1>用一张图，读懂一段东方智慧。</h1>
+        <p class="lead">从菩萨十地、八正道、十二因缘，到石窟、唐卡、寺院布局与佛教东传。我们把复杂的佛教历史文化，整理成可收藏、可放大阅读的东方美学图谱。</p>
+        <div class="hero-actions">
+          <a class="primary" href="#featured">浏览精选</a>
+          <a class="ghost" href="#atlas">查看全部 50 张</a>
+          <a class="ghost" href="history-gallery.html">进入历史影像馆</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell service-row" id="categories">
+      <article class="service"><div><strong>修行阶梯</strong><p>菩萨十地、四圣谛、八正道与六度万行，理解佛教修行的核心结构。</p></div><img src="assets/posters/xhs-01-poster.jpg" alt="修行阶梯"></article>
+      <article class="service"><div><strong>宇宙世界观</strong><p>六道、三界、十法界与须弥山，进入古代佛教的世界想象。</p></div><img src="assets/posters/xhs-11-poster.jpg" alt="宇宙世界观"></article>
+      <article class="service"><div><strong>图像符号</strong><p>手印、八吉祥、莲花、法轮与佛塔，读懂寺院和造像里的隐喻。</p></div><img src="assets/posters/xhs-21-poster.jpg" alt="图像符号"></article>
+      <article class="service"><div><strong>历史传播</strong><p>释迦牟尼、阿育王、玄奘、鉴真与丝绸之路，梳理佛教传播脉络。</p></div><img src="assets/posters/xhs-35-poster.jpg" alt="历史传播"></article>
+    </div>
+
+    <section class="stats">
+      <div class="shell stats-grid">
+        <div><strong>50</strong><span>张知识图谱</span></div>
+        <div><strong>39</strong><span>张历史场景图</span></div>
+        <div><strong>8</strong><span>大阅读主题</span></div>
+        <div><strong>1</strong><span>座可随身浏览的图谱馆</span></div>
+      </div>
+    </section>
+
+    <section class="shell" id="featured">
+      <div class="section-head">
+        <div>
+          <h2>先从这几张开始</h2>
+          <p>这些图谱适合作为入门入口：概念清楚、画面层级强，也更容易在第一次阅读时建立佛教知识的整体感。</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+  <article class="feature-card">
+    <img src="assets/posters/xhs-01-poster.jpg" alt="菩萨十地">
+    <div>
+      <span>修行阶梯</span>
+      <h3>菩萨十地</h3>
+      <p>菩萨十地是大乘佛教中菩萨修行成熟的十个阶段，从欢喜地到法云地，层层深化慈悲、智慧和愿力。它强调修行不是一步完成，而是在不同功课中逐渐净化身心、利益众生。</p>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <img src="assets/posters/xhs-03-poster.jpg" alt="八正道">
+    <div>
+      <span>修行阶梯</span>
+      <h3>八正道</h3>
+      <p>八正道是通向离苦的八个实践方向，包括正见、正思维、正语、正业、正命、正精进、正念、正定。它把认知、语言、行为、生活方式和内心训练连接成完整修行。</p>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <img src="assets/posters/xhs-04-poster.jpg" alt="十二因缘生命链路图">
+    <div>
+      <span>修行阶梯</span>
+      <h3>十二因缘生命链路图</h3>
+      <p>十二因缘说明烦恼和生命经验如何环环相扣：无明推动行，行引出识，最终形成生老病死的循环。理解十二因缘，重点在于看见惯性如何生成，也看见从哪里可以止息。</p>
+    </div>
+  </article>
+
+  <article class="feature-card">
+    <img src="assets/posters/xhs-05-poster.jpg" alt="六度万行进阶图">
+    <div>
+      <span>修行阶梯</span>
+      <h3>六度万行进阶图</h3>
+      <p>六度指布施、持戒、忍辱、精进、禅定、般若，是菩萨行的六个训练方向。布施放下占有，持戒建立边界，忍辱安住情绪，精进持续善行，禅定稳定内心，般若照见本质。</p>
+    </div>
+  </article></div>
+    </section>
+
+    <section class="shell" id="atlas">
+      <div class="section-head">
+        <div>
+          <h2>全部典藏图谱</h2>
+          <p>点击任意图谱可查看大图。每张图都围绕一个主题整理名相、结构和文化背景，适合慢慢读，也适合收藏后反复查看。</p>
+        </div>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜索：菩萨、八正道、敦煌、寺院、手印、玄奘...">
+        <div class="filter-buttons" id="filters">
+          <button class="active" type="button" data-category="全部">全部</button>
+          <button type="button" data-category="修行阶梯">修行阶梯</button><button type="button" data-category="宇宙世界观">宇宙世界观</button><button type="button" data-category="净土与菩萨">净土与菩萨</button><button type="button" data-category="图像符号">图像符号</button><button type="button" data-category="寺院生活">寺院生活</button><button type="button" data-category="历史路线">历史路线</button><button type="button" data-category="人物宗派">人物宗派</button><button type="button" data-category="爆款模板">爆款模板</button>
+        </div>
+      </div>
+      <div class="atlas-grid" id="grid">
+  <article class="atlas-card" data-category="修行阶梯" data-search="菩萨十地 修行阶梯 菩萨十地以图谱方式梳理核心名相与结构关系。菩萨十地是大乘佛教中菩萨修行成熟的十个阶段，从欢喜地到法云地，层层深化慈悲、智慧和愿力。它强调修行不是一步完成，而是在不同功课中逐渐净化身心、利益众生。 中央十层塔式结构，左右放每一地的核心特征、修行重点和关键词。 菩萨十地 佛教知识 传统文化 修行地图 国风">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-01-poster.jpg" data-title="菩萨十地" data-intro="菩萨十地以图谱方式梳理核心名相与结构关系。菩萨十地是大乘佛教中菩萨修行成熟的十个阶段，从欢喜地到法云地，层层深化慈悲、智慧和愿力。它强调修行不是一步完成，而是在不同功课中逐渐净化身心、利益众生。">
+      <img src="assets/posters/xhs-01-poster.jpg" alt="菩萨十地知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 01</div>
+      <h3>菩萨十地</h3>
+      <p>菩萨十地以图谱方式梳理核心名相与结构关系。菩萨十地是大乘佛教中菩萨修行成熟的十个阶段，从欢喜地到法云地，层层深化慈悲、智慧和愿力。它强调修行不是一步完成，而是在不同功课中逐渐净化身心、利益众生。</p>
+      <div class="card-tags"><span>菩萨十地</span><span>佛教知识</span><span>传统文化</span><span>修行地图</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="四圣谛 修行阶梯 四圣谛以图谱方式梳理核心名相与结构关系。四圣谛是佛教理解人生问题的基础框架：苦指出生命的不圆满，集说明痛苦的成因，灭指出烦恼可以止息，道给出实践方法。它不是悲观，而是一套清醒的离苦路径。 四象限：现象、原因、目标、方法；每格配一句白话解释。 四圣谛 佛学入门 人生智慧 传统文化 知识图谱">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-02-poster.jpg" data-title="四圣谛" data-intro="四圣谛以图谱方式梳理核心名相与结构关系。四圣谛是佛教理解人生问题的基础框架：苦指出生命的不圆满，集说明痛苦的成因，灭指出烦恼可以止息，道给出实践方法。它不是悲观，而是一套清醒的离苦路径。">
+      <img src="assets/posters/xhs-02-poster.jpg" alt="四圣谛知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 02</div>
+      <h3>四圣谛</h3>
+      <p>四圣谛以图谱方式梳理核心名相与结构关系。四圣谛是佛教理解人生问题的基础框架：苦指出生命的不圆满，集说明痛苦的成因，灭指出烦恼可以止息，道给出实践方法。它不是悲观，而是一套清醒的离苦路径。</p>
+      <div class="card-tags"><span>四圣谛</span><span>佛学入门</span><span>人生智慧</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="八正道 修行阶梯 八正道以图谱方式梳理核心名相与结构关系。八正道是通向离苦的八个实践方向，包括正见、正思维、正语、正业、正命、正精进、正念、正定。它把认知、语言、行为、生活方式和内心训练连接成完整修行。 中心为“离苦之道”，八个方向对应八正道，外圈写日常行为例子。 八正道 佛教修行 人生方向 法轮 收藏">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-03-poster.jpg" data-title="八正道" data-intro="八正道以图谱方式梳理核心名相与结构关系。八正道是通向离苦的八个实践方向，包括正见、正思维、正语、正业、正命、正精进、正念、正定。它把认知、语言、行为、生活方式和内心训练连接成完整修行。">
+      <img src="assets/posters/xhs-03-poster.jpg" alt="八正道知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 03</div>
+      <h3>八正道</h3>
+      <p>八正道以图谱方式梳理核心名相与结构关系。八正道是通向离苦的八个实践方向，包括正见、正思维、正语、正业、正命、正精进、正念、正定。它把认知、语言、行为、生活方式和内心训练连接成完整修行。</p>
+      <div class="card-tags"><span>八正道</span><span>佛教修行</span><span>人生方向</span><span>法轮</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="十二因缘生命链路图 修行阶梯 十二因缘生命链路图以图谱方式梳理核心名相与结构关系。十二因缘说明烦恼和生命经验如何环环相扣：无明推动行，行引出识，最终形成生老病死的循环。理解十二因缘，重点在于看见惯性如何生成，也看见从哪里可以止息。 十二节点环形链路，每个节点配白话释义和生活化例子。 十二因缘 因果 佛教知识 生命循环 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-04-poster.jpg" data-title="十二因缘生命链路图" data-intro="十二因缘生命链路图以图谱方式梳理核心名相与结构关系。十二因缘说明烦恼和生命经验如何环环相扣：无明推动行，行引出识，最终形成生老病死的循环。理解十二因缘，重点在于看见惯性如何生成，也看见从哪里可以止息。">
+      <img src="assets/posters/xhs-04-poster.jpg" alt="十二因缘生命链路图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 04</div>
+      <h3>十二因缘生命链路图</h3>
+      <p>十二因缘生命链路图以图谱方式梳理核心名相与结构关系。十二因缘说明烦恼和生命经验如何环环相扣：无明推动行，行引出识，最终形成生老病死的循环。理解十二因缘，重点在于看见惯性如何生成，也看见从哪里可以止息。</p>
+      <div class="card-tags"><span>十二因缘</span><span>因果</span><span>佛教知识</span><span>生命循环</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="六度万行进阶图 修行阶梯 六度万行进阶图以图谱方式梳理核心名相与结构关系。六度指布施、持戒、忍辱、精进、禅定、般若，是菩萨行的六个训练方向。布施放下占有，持戒建立边界，忍辱安住情绪，精进持续善行，禅定稳定内心，般若照见本质。 六级台阶向上，台阶下方写现代生活中的实践方式。 六度 菩萨行 修行方法 传统文化 自我提升">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-05-poster.jpg" data-title="六度万行进阶图" data-intro="六度万行进阶图以图谱方式梳理核心名相与结构关系。六度指布施、持戒、忍辱、精进、禅定、般若，是菩萨行的六个训练方向。布施放下占有，持戒建立边界，忍辱安住情绪，精进持续善行，禅定稳定内心，般若照见本质。">
+      <img src="assets/posters/xhs-05-poster.jpg" alt="六度万行进阶图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 05</div>
+      <h3>六度万行进阶图</h3>
+      <p>六度万行进阶图以图谱方式梳理核心名相与结构关系。六度指布施、持戒、忍辱、精进、禅定、般若，是菩萨行的六个训练方向。布施放下占有，持戒建立边界，忍辱安住情绪，精进持续善行，禅定稳定内心，般若照见本质。</p>
+      <div class="card-tags"><span>六度</span><span>菩萨行</span><span>修行方法</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="五蕴身心拆解图 修行阶梯 五蕴身心拆解图以图谱方式梳理核心名相与结构关系。五蕴是佛教对身心经验的拆解：色是身体与物质，受是感受，想是识别，行是意志和习惯，识是分别认知。五蕴提醒人们，所谓“我”其实由不断变化的条件组成。 人体剪影分成五层，旁边用极短句解释五蕴。 五蕴 身心 佛学入门 心理 知识图">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-06-poster.jpg" data-title="五蕴身心拆解图" data-intro="五蕴身心拆解图以图谱方式梳理核心名相与结构关系。五蕴是佛教对身心经验的拆解：色是身体与物质，受是感受，想是识别，行是意志和习惯，识是分别认知。五蕴提醒人们，所谓“我”其实由不断变化的条件组成。">
+      <img src="assets/posters/xhs-06-poster.jpg" alt="五蕴身心拆解图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 06</div>
+      <h3>五蕴身心拆解图</h3>
+      <p>五蕴身心拆解图以图谱方式梳理核心名相与结构关系。五蕴是佛教对身心经验的拆解：色是身体与物质，受是感受，想是识别，行是意志和习惯，识是分别认知。五蕴提醒人们，所谓“我”其实由不断变化的条件组成。</p>
+      <div class="card-tags"><span>五蕴</span><span>身心</span><span>佛学入门</span><span>心理</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="三法印判断图 修行阶梯 三法印判断图以图谱方式梳理核心名相与结构关系。三法印是佛教判断世界的三个基本印记：诸行无常说明一切都在变化，诸法无我说明没有固定自性，涅槃寂静说明烦恼止息后的安稳。它们构成佛教哲学的底层视角。 三枚印章并列，下面分别列“不是消极”的解释。 三法印 无常 无我 佛教哲学 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-07-poster.jpg" data-title="三法印判断图" data-intro="三法印判断图以图谱方式梳理核心名相与结构关系。三法印是佛教判断世界的三个基本印记：诸行无常说明一切都在变化，诸法无我说明没有固定自性，涅槃寂静说明烦恼止息后的安稳。它们构成佛教哲学的底层视角。">
+      <img src="assets/posters/xhs-07-poster.jpg" alt="三法印判断图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 07</div>
+      <h3>三法印判断图</h3>
+      <p>三法印判断图以图谱方式梳理核心名相与结构关系。三法印是佛教判断世界的三个基本印记：诸行无常说明一切都在变化，诸法无我说明没有固定自性，涅槃寂静说明烦恼止息后的安稳。它们构成佛教哲学的底层视角。</p>
+      <div class="card-tags"><span>三法印</span><span>无常</span><span>无我</span><span>佛教哲学</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="戒定慧修行金字塔 修行阶梯 戒定慧修行金字塔以图谱方式梳理核心名相与结构关系。戒定慧又称三学，是佛教修行的基本结构。戒帮助减少混乱和伤害，定训练心的稳定与专注，慧让人看清因缘和执著。三者互相支撑，缺少任何一项都容易偏失。 底层戒、中层定、顶层慧，旁边解释互相支撑关系。 戒定慧 三学 佛教修行 佛学入门 智慧">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-08-poster.jpg" data-title="戒定慧修行金字塔" data-intro="戒定慧修行金字塔以图谱方式梳理核心名相与结构关系。戒定慧又称三学，是佛教修行的基本结构。戒帮助减少混乱和伤害，定训练心的稳定与专注，慧让人看清因缘和执著。三者互相支撑，缺少任何一项都容易偏失。">
+      <img src="assets/posters/xhs-08-poster.jpg" alt="戒定慧修行金字塔知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 08</div>
+      <h3>戒定慧修行金字塔</h3>
+      <p>戒定慧修行金字塔以图谱方式梳理核心名相与结构关系。戒定慧又称三学，是佛教修行的基本结构。戒帮助减少混乱和伤害，定训练心的稳定与专注，慧让人看清因缘和执著。三者互相支撑，缺少任何一项都容易偏失。</p>
+      <div class="card-tags"><span>戒定慧</span><span>三学</span><span>佛教修行</span><span>佛学入门</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="三十七道品修行树 修行阶梯 三十七道品修行树以图谱方式梳理核心名相与结构关系。三十七道品是一套系统修行方法，包含四念处、四正勤、四如意足、五根、五力、七觉支和八正道。它把觉察、努力、定力、智慧和行动组织成通向觉悟的完整路径。 七组树枝：四念处、四正勤、四如意足、五根、五力、七觉支、八正道。 三十七道品 菩提树 修行体系 佛教知识 图谱">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-09-poster.jpg" data-title="三十七道品修行树" data-intro="三十七道品修行树以图谱方式梳理核心名相与结构关系。三十七道品是一套系统修行方法，包含四念处、四正勤、四如意足、五根、五力、七觉支和八正道。它把觉察、努力、定力、智慧和行动组织成通向觉悟的完整路径。">
+      <img src="assets/posters/xhs-09-poster.jpg" alt="三十七道品修行树知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 09</div>
+      <h3>三十七道品修行树</h3>
+      <p>三十七道品修行树以图谱方式梳理核心名相与结构关系。三十七道品是一套系统修行方法，包含四念处、四正勤、四如意足、五根、五力、七觉支和八正道。它把觉察、努力、定力、智慧和行动组织成通向觉悟的完整路径。</p>
+      <div class="card-tags"><span>三十七道品</span><span>菩提树</span><span>修行体系</span><span>佛教知识</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="修行阶梯" data-search="四念处观察法地图 修行阶梯 四念处观察法地图以图谱方式梳理核心名相与结构关系。四念处是观察身心的四个入口：观身、观受、观心、观法。它训练人如实看见身体变化、感受起落、念头流动和法则运作，是佛教中非常重要的觉察方法。 四个观察窗口，每个窗口列观察对象和提醒语。 四念处 正念 觉察 佛教修行 情绪管理">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-10-poster.jpg" data-title="四念处观察法地图" data-intro="四念处观察法地图以图谱方式梳理核心名相与结构关系。四念处是观察身心的四个入口：观身、观受、观心、观法。它训练人如实看见身体变化、感受起落、念头流动和法则运作，是佛教中非常重要的觉察方法。">
+      <img src="assets/posters/xhs-10-poster.jpg" alt="四念处观察法地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">修行阶梯 · 10</div>
+      <h3>四念处观察法地图</h3>
+      <p>四念处观察法地图以图谱方式梳理核心名相与结构关系。四念处是观察身心的四个入口：观身、观受、观心、观法。它训练人如实看见身体变化、感受起落、念头流动和法则运作，是佛教中非常重要的觉察方法。</p>
+      <div class="card-tags"><span>四念处</span><span>正念</span><span>觉察</span><span>佛教修行</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="宇宙世界观" data-search="六道轮回地图 宇宙世界观 六道轮回地图以图谱方式梳理核心名相与结构关系。六道轮回包括天、人、阿修罗、畜生、饿鬼、地狱六种生命状态。它既是传统宇宙观，也可理解为不同心念和行为倾向的象征，提醒人们因果与心性的方向。 六瓣莲花或六区轮盘，标注心理状态、行为倾向和象征意义。 六道轮回 因果 佛教宇宙观 传统文化 神话故事">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-11-poster.jpg" data-title="六道轮回地图" data-intro="六道轮回地图以图谱方式梳理核心名相与结构关系。六道轮回包括天、人、阿修罗、畜生、饿鬼、地狱六种生命状态。它既是传统宇宙观，也可理解为不同心念和行为倾向的象征，提醒人们因果与心性的方向。">
+      <img src="assets/posters/xhs-11-poster.jpg" alt="六道轮回地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">宇宙世界观 · 11</div>
+      <h3>六道轮回地图</h3>
+      <p>六道轮回地图以图谱方式梳理核心名相与结构关系。六道轮回包括天、人、阿修罗、畜生、饿鬼、地狱六种生命状态。它既是传统宇宙观，也可理解为不同心念和行为倾向的象征，提醒人们因果与心性的方向。</p>
+      <div class="card-tags"><span>六道轮回</span><span>因果</span><span>佛教宇宙观</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="宇宙世界观" data-search="三界二十八天层级图 宇宙世界观 三界二十八天层级图以图谱方式梳理核心名相与结构关系。三界二十八天是佛教传统宇宙观中的层级系统。欲界仍受欲望牵引，色界对应较清净的禅定境界，无色界超越粗重形体，呈现古代佛教对生命境界的分类。 纵向天界阶梯，底部欲界，中部色界，顶部无色界。 三界 二十八天 佛教宇宙观 神话故事 地图">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-12-poster.jpg" data-title="三界二十八天层级图" data-intro="三界二十八天层级图以图谱方式梳理核心名相与结构关系。三界二十八天是佛教传统宇宙观中的层级系统。欲界仍受欲望牵引，色界对应较清净的禅定境界，无色界超越粗重形体，呈现古代佛教对生命境界的分类。">
+      <img src="assets/posters/xhs-12-poster.jpg" alt="三界二十八天层级图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">宇宙世界观 · 12</div>
+      <h3>三界二十八天层级图</h3>
+      <p>三界二十八天层级图以图谱方式梳理核心名相与结构关系。三界二十八天是佛教传统宇宙观中的层级系统。欲界仍受欲望牵引，色界对应较清净的禅定境界，无色界超越粗重形体，呈现古代佛教对生命境界的分类。</p>
+      <div class="card-tags"><span>三界</span><span>二十八天</span><span>佛教宇宙观</span><span>神话故事</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="宇宙世界观" data-search="十法界层级图 宇宙世界观 十法界层级图以图谱方式梳理核心名相与结构关系。十法界包括佛、菩萨、缘觉、声闻、天、人、阿修罗、畜生、饿鬼、地狱。它说明生命状态并非只有高低之分，也可以看成心念、行为和觉悟程度不断变化的谱系。 十层阶梯，左侧写境界，右侧写对应心性特征。 十法界 佛教世界观 生命状态 传统文化 知识图">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-13-poster.jpg" data-title="十法界层级图" data-intro="十法界层级图以图谱方式梳理核心名相与结构关系。十法界包括佛、菩萨、缘觉、声闻、天、人、阿修罗、畜生、饿鬼、地狱。它说明生命状态并非只有高低之分，也可以看成心念、行为和觉悟程度不断变化的谱系。">
+      <img src="assets/posters/xhs-13-poster.jpg" alt="十法界层级图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">宇宙世界观 · 13</div>
+      <h3>十法界层级图</h3>
+      <p>十法界层级图以图谱方式梳理核心名相与结构关系。十法界包括佛、菩萨、缘觉、声闻、天、人、阿修罗、畜生、饿鬼、地狱。它说明生命状态并非只有高低之分，也可以看成心念、行为和觉悟程度不断变化的谱系。</p>
+      <div class="card-tags"><span>十法界</span><span>佛教世界观</span><span>生命状态</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="宇宙世界观" data-search="须弥山佛教宇宙地图 宇宙世界观 须弥山佛教宇宙地图以图谱方式梳理核心名相与结构关系。须弥山是佛教宇宙观中的世界中心意象，周围有四大洲、日月运行和诸天层级。它不等同于现代地理，而是古代佛教用来表达世界秩序和神圣空间的象征结构。 中心须弥山、四大洲、日月轨道、天界层次分区。 须弥山 佛教宇宙观 古地图 神话故事 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-14-poster.jpg" data-title="须弥山佛教宇宙地图" data-intro="须弥山佛教宇宙地图以图谱方式梳理核心名相与结构关系。须弥山是佛教宇宙观中的世界中心意象，周围有四大洲、日月运行和诸天层级。它不等同于现代地理，而是古代佛教用来表达世界秩序和神圣空间的象征结构。">
+      <img src="assets/posters/xhs-14-poster.jpg" alt="须弥山佛教宇宙地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">宇宙世界观 · 14</div>
+      <h3>须弥山佛教宇宙地图</h3>
+      <p>须弥山佛教宇宙地图以图谱方式梳理核心名相与结构关系。须弥山是佛教宇宙观中的世界中心意象，周围有四大洲、日月运行和诸天层级。它不等同于现代地理，而是古代佛教用来表达世界秩序和神圣空间的象征结构。</p>
+      <div class="card-tags"><span>须弥山</span><span>佛教宇宙观</span><span>古地图</span><span>神话故事</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="净土与菩萨" data-search="净土九品往生阶梯图 净土与菩萨 净土九品往生阶梯图以图谱方式梳理核心名相与结构关系。净土九品指往生净土的九种层次，常以九品莲台来表示。它涉及信愿、念佛、修善和因缘差异，强调众生往生净土后仍有不同成熟程度与修行进路。 九宫格或九层莲台，标注每一品的关键词和修行侧重点。 净土 九品往生 阿弥陀佛 莲花 佛教知识">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-15-poster.jpg" data-title="净土九品往生阶梯图" data-intro="净土九品往生阶梯图以图谱方式梳理核心名相与结构关系。净土九品指往生净土的九种层次，常以九品莲台来表示。它涉及信愿、念佛、修善和因缘差异，强调众生往生净土后仍有不同成熟程度与修行进路。">
+      <img src="assets/posters/xhs-15-poster.jpg" alt="净土九品往生阶梯图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">净土与菩萨 · 15</div>
+      <h3>净土九品往生阶梯图</h3>
+      <p>净土九品往生阶梯图以图谱方式梳理核心名相与结构关系。净土九品指往生净土的九种层次，常以九品莲台来表示。它涉及信愿、念佛、修善和因缘差异，强调众生往生净土后仍有不同成熟程度与修行进路。</p>
+      <div class="card-tags"><span>净土</span><span>九品往生</span><span>阿弥陀佛</span><span>莲花</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="净土与菩萨" data-search="阿弥陀佛四十八愿地图 净土与菩萨 阿弥陀佛四十八愿地图以图谱方式梳理核心名相与结构关系。阿弥陀佛四十八愿是净土思想的重要核心，内容涵盖净土庄严、众生往生、闻名得益和修行成就。四十八愿表达的是以广大愿力为众生建立可依靠的解脱道路。 按主题分组：国土庄严、众生往生、修行成就、闻名利益。 阿弥陀佛 四十八愿 净土宗 佛教知识 图解">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-16-poster.jpg" data-title="阿弥陀佛四十八愿地图" data-intro="阿弥陀佛四十八愿地图以图谱方式梳理核心名相与结构关系。阿弥陀佛四十八愿是净土思想的重要核心，内容涵盖净土庄严、众生往生、闻名得益和修行成就。四十八愿表达的是以广大愿力为众生建立可依靠的解脱道路。">
+      <img src="assets/posters/xhs-16-poster.jpg" alt="阿弥陀佛四十八愿地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">净土与菩萨 · 16</div>
+      <h3>阿弥陀佛四十八愿地图</h3>
+      <p>阿弥陀佛四十八愿地图以图谱方式梳理核心名相与结构关系。阿弥陀佛四十八愿是净土思想的重要核心，内容涵盖净土庄严、众生往生、闻名得益和修行成就。四十八愿表达的是以广大愿力为众生建立可依靠的解脱道路。</p>
+      <div class="card-tags"><span>阿弥陀佛</span><span>四十八愿</span><span>净土宗</span><span>佛教知识</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="净土与菩萨" data-search="观音三十三应化图 净土与菩萨 观音三十三应化图以图谱方式梳理核心名相与结构关系。观音三十三应讲观世音菩萨随众生因缘示现不同形象。其核心不是形象数量，而是慈悲回应：众生需要以何种方式被帮助，观音便以相应身份出现。 中心观音，外圈三十三种应化按人群和场景归类。 观音 三十三应 菩萨 传统文化 国风">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-17-poster.jpg" data-title="观音三十三应化图" data-intro="观音三十三应化图以图谱方式梳理核心名相与结构关系。观音三十三应讲观世音菩萨随众生因缘示现不同形象。其核心不是形象数量，而是慈悲回应：众生需要以何种方式被帮助，观音便以相应身份出现。">
+      <img src="assets/posters/xhs-17-poster.jpg" alt="观音三十三应化图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">净土与菩萨 · 17</div>
+      <h3>观音三十三应化图</h3>
+      <p>观音三十三应化图以图谱方式梳理核心名相与结构关系。观音三十三应讲观世音菩萨随众生因缘示现不同形象。其核心不是形象数量，而是慈悲回应：众生需要以何种方式被帮助，观音便以相应身份出现。</p>
+      <div class="card-tags"><span>观音</span><span>三十三应</span><span>菩萨</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="净土与菩萨" data-search="地藏菩萨本愿路径图 净土与菩萨 地藏菩萨本愿路径图以图谱方式梳理核心名相与结构关系。地藏菩萨信仰的核心是大愿与救苦，常与孝亲、因果、幽冥救度联系在一起。“地狱未空，誓不成佛”表达的是不舍苦难众生、愿意长期承担的慈悲精神。 愿力、孝亲、救苦、因果四段式路径。 地藏菩萨 本愿 愿力 佛教文化 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-18-poster.jpg" data-title="地藏菩萨本愿路径图" data-intro="地藏菩萨本愿路径图以图谱方式梳理核心名相与结构关系。地藏菩萨信仰的核心是大愿与救苦，常与孝亲、因果、幽冥救度联系在一起。“地狱未空，誓不成佛”表达的是不舍苦难众生、愿意长期承担的慈悲精神。">
+      <img src="assets/posters/xhs-18-poster.jpg" alt="地藏菩萨本愿路径图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">净土与菩萨 · 18</div>
+      <h3>地藏菩萨本愿路径图</h3>
+      <p>地藏菩萨本愿路径图以图谱方式梳理核心名相与结构关系。地藏菩萨信仰的核心是大愿与救苦，常与孝亲、因果、幽冥救度联系在一起。“地狱未空，誓不成佛”表达的是不舍苦难众生、愿意长期承担的慈悲精神。</p>
+      <div class="card-tags"><span>地藏菩萨</span><span>本愿</span><span>愿力</span><span>佛教文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="净土与菩萨" data-search="药师佛十二大愿图解 净土与菩萨 药师佛十二大愿图解以图谱方式梳理核心名相与结构关系。药师佛十二大愿围绕身心安稳、福慧具足、远离困苦展开。药师信仰不只是健康祈愿，也包含净化身心、增长智慧、帮助众生离苦得乐的愿力。 十二个愿望按身心安稳、福慧具足、离苦得乐分组。 药师佛 十二大愿 健康祈福 佛教知识 琉璃光">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-19-poster.jpg" data-title="药师佛十二大愿图解" data-intro="药师佛十二大愿图解以图谱方式梳理核心名相与结构关系。药师佛十二大愿围绕身心安稳、福慧具足、远离困苦展开。药师信仰不只是健康祈愿，也包含净化身心、增长智慧、帮助众生离苦得乐的愿力。">
+      <img src="assets/posters/xhs-19-poster.jpg" alt="药师佛十二大愿图解知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">净土与菩萨 · 19</div>
+      <h3>药师佛十二大愿图解</h3>
+      <p>药师佛十二大愿图解以图谱方式梳理核心名相与结构关系。药师佛十二大愿围绕身心安稳、福慧具足、远离困苦展开。药师信仰不只是健康祈愿，也包含净化身心、增长智慧、帮助众生离苦得乐的愿力。</p>
+      <div class="card-tags"><span>药师佛</span><span>十二大愿</span><span>健康祈福</span><span>佛教知识</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="净土与菩萨" data-search="文殊与普贤：智慧和行愿双图 净土与菩萨 文殊与普贤：智慧和行愿双图以图谱方式梳理核心名相与结构关系。文殊菩萨象征智慧，普贤菩萨象征行愿。文殊重在照见真理、破除迷惑，普贤重在实践、礼敬和利益众生。两者合看，说明佛教既重智慧，也重行动。 左右双轴对照：象征、经典关联、修行重点、常见图像。 文殊菩萨 普贤菩萨 智慧 行愿 佛教图像">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-20-poster.jpg" data-title="文殊与普贤：智慧和行愿双图" data-intro="文殊与普贤：智慧和行愿双图以图谱方式梳理核心名相与结构关系。文殊菩萨象征智慧，普贤菩萨象征行愿。文殊重在照见真理、破除迷惑，普贤重在实践、礼敬和利益众生。两者合看，说明佛教既重智慧，也重行动。">
+      <img src="assets/posters/xhs-20-poster.jpg" alt="文殊与普贤：智慧和行愿双图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">净土与菩萨 · 20</div>
+      <h3>文殊与普贤：智慧和行愿双图</h3>
+      <p>文殊与普贤：智慧和行愿双图以图谱方式梳理核心名相与结构关系。文殊菩萨象征智慧，普贤菩萨象征行愿。文殊重在照见真理、破除迷惑，普贤重在实践、礼敬和利益众生。两者合看，说明佛教既重智慧，也重行动。</p>
+      <div class="card-tags"><span>文殊菩萨</span><span>普贤菩萨</span><span>智慧</span><span>行愿</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="佛像手印图鉴 图像符号 佛像手印图鉴以图谱方式梳理核心名相与结构关系。佛像手印是理解佛教造像的重要线索。施无畏印表达护佑，说法印象征转法轮，禅定印代表内心安住，触地印关联佛陀成道。手势背后往往藏着具体教义。 九宫格手印图，每格配名称、含义和常见场景。 佛像手印 佛教艺术 博物馆 传统文化 图鉴">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-21-poster.jpg" data-title="佛像手印图鉴" data-intro="佛像手印图鉴以图谱方式梳理核心名相与结构关系。佛像手印是理解佛教造像的重要线索。施无畏印表达护佑，说法印象征转法轮，禅定印代表内心安住，触地印关联佛陀成道。手势背后往往藏着具体教义。">
+      <img src="assets/posters/xhs-21-poster.jpg" alt="佛像手印图鉴知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 21</div>
+      <h3>佛像手印图鉴</h3>
+      <p>佛像手印图鉴以图谱方式梳理核心名相与结构关系。佛像手印是理解佛教造像的重要线索。施无畏印表达护佑，说法印象征转法轮，禅定印代表内心安住，触地印关联佛陀成道。手势背后往往藏着具体教义。</p>
+      <div class="card-tags"><span>佛像手印</span><span>佛教艺术</span><span>博物馆</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="佛教八吉祥图鉴 图像符号 佛教八吉祥图鉴以图谱方式梳理核心名相与结构关系。佛教八吉祥包括法轮、宝伞、双鱼、莲花、右旋螺、吉祥结、胜利幢和宝瓶。它们分别承载教法、护持、自在、清净、传播、圆满、胜利和福德等象征。 八个符号环形排布，中心写“八吉祥”。 八吉祥 佛教符号 藏传佛教 传统纹样 图鉴">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-22-poster.jpg" data-title="佛教八吉祥图鉴" data-intro="佛教八吉祥图鉴以图谱方式梳理核心名相与结构关系。佛教八吉祥包括法轮、宝伞、双鱼、莲花、右旋螺、吉祥结、胜利幢和宝瓶。它们分别承载教法、护持、自在、清净、传播、圆满、胜利和福德等象征。">
+      <img src="assets/posters/xhs-22-poster.jpg" alt="佛教八吉祥图鉴知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 22</div>
+      <h3>佛教八吉祥图鉴</h3>
+      <p>佛教八吉祥图鉴以图谱方式梳理核心名相与结构关系。佛教八吉祥包括法轮、宝伞、双鱼、莲花、右旋螺、吉祥结、胜利幢和宝瓶。它们分别承载教法、护持、自在、清净、传播、圆满、胜利和福德等象征。</p>
+      <div class="card-tags"><span>八吉祥</span><span>佛教符号</span><span>藏传佛教</span><span>传统纹样</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="莲花在佛教中的十种含义 图像符号 莲花在佛教中的十种含义以图谱方式梳理核心名相与结构关系。莲花在佛教中象征清净、觉悟、出离和不染。它从淤泥中生长却开出洁净花朵，因此常被用来表达身处世间而不被烦恼染污的修行理想。 中心莲花，十片花瓣对应清净、觉悟、出离等含义。 莲花 佛教符号 清净 国风审美 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-23-poster.jpg" data-title="莲花在佛教中的十种含义" data-intro="莲花在佛教中的十种含义以图谱方式梳理核心名相与结构关系。莲花在佛教中象征清净、觉悟、出离和不染。它从淤泥中生长却开出洁净花朵，因此常被用来表达身处世间而不被烦恼染污的修行理想。">
+      <img src="assets/posters/xhs-23-poster.jpg" alt="莲花在佛教中的十种含义知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 23</div>
+      <h3>莲花在佛教中的十种含义</h3>
+      <p>莲花在佛教中的十种含义以图谱方式梳理核心名相与结构关系。莲花在佛教中象征清净、觉悟、出离和不染。它从淤泥中生长却开出洁净花朵，因此常被用来表达身处世间而不被烦恼染污的修行理想。</p>
+      <div class="card-tags"><span>莲花</span><span>佛教符号</span><span>清净</span><span>国风审美</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="法轮：从鹿野苑到佛教标志 图像符号 法轮：从鹿野苑到佛教标志以图谱方式梳理核心名相与结构关系。法轮象征佛法的运行，常与佛陀在鹿野苑初转法轮相连。八辐法轮也常对应八正道，表示教法不仅被宣说出来，也成为众生可以依循的修行道路。 法轮中心拆解，外圈补充鹿野苑、初转法轮、八正道。 法轮 鹿野苑 八正道 佛教符号 历史文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-24-poster.jpg" data-title="法轮：从鹿野苑到佛教标志" data-intro="法轮：从鹿野苑到佛教标志以图谱方式梳理核心名相与结构关系。法轮象征佛法的运行，常与佛陀在鹿野苑初转法轮相连。八辐法轮也常对应八正道，表示教法不仅被宣说出来，也成为众生可以依循的修行道路。">
+      <img src="assets/posters/xhs-24-poster.jpg" alt="法轮：从鹿野苑到佛教标志知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 24</div>
+      <h3>法轮：从鹿野苑到佛教标志</h3>
+      <p>法轮：从鹿野苑到佛教标志以图谱方式梳理核心名相与结构关系。法轮象征佛法的运行，常与佛陀在鹿野苑初转法轮相连。八辐法轮也常对应八正道，表示教法不仅被宣说出来，也成为众生可以依循的修行道路。</p>
+      <div class="card-tags"><span>法轮</span><span>鹿野苑</span><span>八正道</span><span>佛教符号</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="佛塔结构图 图像符号 佛塔结构图以图谱方式梳理核心名相与结构关系。佛塔最初与舍利供养和纪念佛陀有关，后来形成重要建筑象征。塔刹、相轮、覆钵、基座等部分，不仅是结构构件，也表达功德、宇宙层级和修行向上的含义。 佛塔剖面图，分层标注结构和象征意义。 佛塔 建筑图解 佛教艺术 文化旅行 传统建筑">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-25-poster.jpg" data-title="佛塔结构图" data-intro="佛塔结构图以图谱方式梳理核心名相与结构关系。佛塔最初与舍利供养和纪念佛陀有关，后来形成重要建筑象征。塔刹、相轮、覆钵、基座等部分，不仅是结构构件，也表达功德、宇宙层级和修行向上的含义。">
+      <img src="assets/posters/xhs-25-poster.jpg" alt="佛塔结构图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 25</div>
+      <h3>佛塔结构图</h3>
+      <p>佛塔结构图以图谱方式梳理核心名相与结构关系。佛塔最初与舍利供养和纪念佛陀有关，后来形成重要建筑象征。塔刹、相轮、覆钵、基座等部分，不仅是结构构件，也表达功德、宇宙层级和修行向上的含义。</p>
+      <div class="card-tags"><span>佛塔</span><span>建筑图解</span><span>佛教艺术</span><span>文化旅行</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="中国寺院布局动线图 寺院生活 中国寺院布局动线图以图谱方式梳理核心名相与结构关系。中国寺院布局通常从山门进入，经天王殿、大雄宝殿，再到法堂、藏经楼等空间。这样的动线体现从世俗进入清净、从护法到礼佛、从参访到闻法的层次。 俯视平面图，按参访动线标出山门、钟鼓楼、天王殿、大雄宝殿、藏经楼。 寺院布局 古建筑 文化旅行 佛教知识 地图">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-26-poster.jpg" data-title="中国寺院布局动线图" data-intro="中国寺院布局动线图以图谱方式梳理核心名相与结构关系。中国寺院布局通常从山门进入，经天王殿、大雄宝殿，再到法堂、藏经楼等空间。这样的动线体现从世俗进入清净、从护法到礼佛、从参访到闻法的层次。">
+      <img src="assets/posters/xhs-26-poster.jpg" alt="中国寺院布局动线图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 26</div>
+      <h3>中国寺院布局动线图</h3>
+      <p>中国寺院布局动线图以图谱方式梳理核心名相与结构关系。中国寺院布局通常从山门进入，经天王殿、大雄宝殿，再到法堂、藏经楼等空间。这样的动线体现从世俗进入清净、从护法到礼佛、从参访到闻法的层次。</p>
+      <div class="card-tags"><span>寺院布局</span><span>古建筑</span><span>文化旅行</span><span>佛教知识</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="大雄宝殿诸像位置图 寺院生活 大雄宝殿诸像位置图以图谱方式梳理核心名相与结构关系。大雄宝殿供奉格局常见释迦牟尼佛、三世佛、三身佛、菩萨、弟子、罗汉或护法等组合。不同寺院会有差异，但位置安排往往与教义、宗派和礼拜传统有关。 殿内正视图，标注三世佛、三身佛、十八罗汉等常见组合差异。 大雄宝殿 佛像识别 寺院参访 佛教艺术 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-27-poster.jpg" data-title="大雄宝殿诸像位置图" data-intro="大雄宝殿诸像位置图以图谱方式梳理核心名相与结构关系。大雄宝殿供奉格局常见释迦牟尼佛、三世佛、三身佛、菩萨、弟子、罗汉或护法等组合。不同寺院会有差异，但位置安排往往与教义、宗派和礼拜传统有关。">
+      <img src="assets/posters/xhs-27-poster.jpg" alt="大雄宝殿诸像位置图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 27</div>
+      <h3>大雄宝殿诸像位置图</h3>
+      <p>大雄宝殿诸像位置图以图谱方式梳理核心名相与结构关系。大雄宝殿供奉格局常见释迦牟尼佛、三世佛、三身佛、菩萨、弟子、罗汉或护法等组合。不同寺院会有差异，但位置安排往往与教义、宗派和礼拜传统有关。</p>
+      <div class="card-tags"><span>大雄宝殿</span><span>佛像识别</span><span>寺院参访</span><span>佛教艺术</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="佛教法器用途图鉴 寺院生活 佛教法器用途图鉴以图谱方式梳理核心名相与结构关系。佛教法器在仪式中承担引导节奏、庄严道场和提醒修行的作用。木鱼提醒精进，引磬用于节奏，香炉象征供养，铃杵常见于密教仪轨，器物背后有清楚功能。 器物矩阵，每个器物配用途、场景和注意事项。 法器 木鱼 寺院 传统器物 佛教文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-28-poster.jpg" data-title="佛教法器用途图鉴" data-intro="佛教法器用途图鉴以图谱方式梳理核心名相与结构关系。佛教法器在仪式中承担引导节奏、庄严道场和提醒修行的作用。木鱼提醒精进，引磬用于节奏，香炉象征供养，铃杵常见于密教仪轨，器物背后有清楚功能。">
+      <img src="assets/posters/xhs-28-poster.jpg" alt="佛教法器用途图鉴知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 28</div>
+      <h3>佛教法器用途图鉴</h3>
+      <p>佛教法器用途图鉴以图谱方式梳理核心名相与结构关系。佛教法器在仪式中承担引导节奏、庄严道场和提醒修行的作用。木鱼提醒精进，引磬用于节奏，香炉象征供养，铃杵常见于密教仪轨，器物背后有清楚功能。</p>
+      <div class="card-tags"><span>法器</span><span>木鱼</span><span>寺院</span><span>传统器物</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="袈裟与僧衣图鉴 寺院生活 袈裟与僧衣图鉴以图谱方式梳理核心名相与结构关系。海青、缦衣、袈裟、僧袍并非同一种服饰。它们在身份、场合、礼仪和象征上各有差异，既体现出家生活的制度，也呈现佛教共同体的庄重与秩序。 服饰并列图，标注使用场合、颜色和基本差异。 袈裟 僧衣 佛教服饰 传统服饰 图鉴">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-29-poster.jpg" data-title="袈裟与僧衣图鉴" data-intro="袈裟与僧衣图鉴以图谱方式梳理核心名相与结构关系。海青、缦衣、袈裟、僧袍并非同一种服饰。它们在身份、场合、礼仪和象征上各有差异，既体现出家生活的制度，也呈现佛教共同体的庄重与秩序。">
+      <img src="assets/posters/xhs-29-poster.jpg" alt="袈裟与僧衣图鉴知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 29</div>
+      <h3>袈裟与僧衣图鉴</h3>
+      <p>袈裟与僧衣图鉴以图谱方式梳理核心名相与结构关系。海青、缦衣、袈裟、僧袍并非同一种服饰。它们在身份、场合、礼仪和象征上各有差异，既体现出家生活的制度，也呈现佛教共同体的庄重与秩序。</p>
+      <div class="card-tags"><span>袈裟</span><span>僧衣</span><span>佛教服饰</span><span>传统服饰</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="经卷装帧演变图 寺院生活 经卷装帧演变图以图谱方式梳理核心名相与结构关系。佛经装帧从贝叶、写本、卷轴、经折装到线装和现代出版不断变化。形式变化背后，是书写材料、印刷技术、阅读方式和佛教传播范围共同作用的结果。 时间轴：贝叶、写本、卷轴、经折装、线装、现代出版。 佛经 装帧 书籍史 传统文化 博物馆">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-30-poster.jpg" data-title="经卷装帧演变图" data-intro="经卷装帧演变图以图谱方式梳理核心名相与结构关系。佛经装帧从贝叶、写本、卷轴、经折装到线装和现代出版不断变化。形式变化背后，是书写材料、印刷技术、阅读方式和佛教传播范围共同作用的结果。">
+      <img src="assets/posters/xhs-30-poster.jpg" alt="经卷装帧演变图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 30</div>
+      <h3>经卷装帧演变图</h3>
+      <p>经卷装帧演变图以图谱方式梳理核心名相与结构关系。佛经装帧从贝叶、写本、卷轴、经折装到线装和现代出版不断变化。形式变化背后，是书写材料、印刷技术、阅读方式和佛教传播范围共同作用的结果。</p>
+      <div class="card-tags"><span>佛经</span><span>装帧</span><span>书籍史</span><span>传统文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="释迦牟尼一生时间轴 历史路线 释迦牟尼一生时间轴以图谱方式梳理核心名相与结构关系。释迦牟尼一生通常以出生、出家、苦行、觉悟、初转法轮和涅槃为关键节点。它讲述的是从王子生活走向觉悟，并把离苦方法教给众生的历史与信仰叙事。 纵向时间轴，五个关键地点和关键事件并列。 释迦牟尼 佛陀一生 佛教起源 历史文化 时间轴">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-31-poster.jpg" data-title="释迦牟尼一生时间轴" data-intro="释迦牟尼一生时间轴以图谱方式梳理核心名相与结构关系。释迦牟尼一生通常以出生、出家、苦行、觉悟、初转法轮和涅槃为关键节点。它讲述的是从王子生活走向觉悟，并把离苦方法教给众生的历史与信仰叙事。">
+      <img src="assets/posters/xhs-31-poster.jpg" alt="释迦牟尼一生时间轴知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 31</div>
+      <h3>释迦牟尼一生时间轴</h3>
+      <p>释迦牟尼一生时间轴以图谱方式梳理核心名相与结构关系。释迦牟尼一生通常以出生、出家、苦行、觉悟、初转法轮和涅槃为关键节点。它讲述的是从王子生活走向觉悟，并把离苦方法教给众生的历史与信仰叙事。</p>
+      <div class="card-tags"><span>释迦牟尼</span><span>佛陀一生</span><span>佛教起源</span><span>历史文化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="阿育王佛教传播地图 历史路线 阿育王佛教传播地图以图谱方式梳理核心名相与结构关系。阿育王是佛教传播史上的重要君主。他在战争反思后护持佛教，通过石柱、法敕和传教活动推动佛教走向斯里兰卡、中亚等地区，使佛教进入更广阔的亚洲历史。 古印度地图，箭头连到斯里兰卡、中亚、希腊化地区等方向。 阿育王 佛教传播 印度历史 世界史 地图">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-32-poster.jpg" data-title="阿育王佛教传播地图" data-intro="阿育王佛教传播地图以图谱方式梳理核心名相与结构关系。阿育王是佛教传播史上的重要君主。他在战争反思后护持佛教，通过石柱、法敕和传教活动推动佛教走向斯里兰卡、中亚等地区，使佛教进入更广阔的亚洲历史。">
+      <img src="assets/posters/xhs-32-poster.jpg" alt="阿育王佛教传播地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 32</div>
+      <h3>阿育王佛教传播地图</h3>
+      <p>阿育王佛教传播地图以图谱方式梳理核心名相与结构关系。阿育王是佛教传播史上的重要君主。他在战争反思后护持佛教，通过石柱、法敕和传教活动推动佛教走向斯里兰卡、中亚等地区，使佛教进入更广阔的亚洲历史。</p>
+      <div class="card-tags"><span>阿育王</span><span>佛教传播</span><span>印度历史</span><span>世界史</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="丝绸之路佛法东传路线图 历史路线 丝绸之路佛法东传路线图以图谱方式梳理核心名相与结构关系。佛教传入中国经历了漫长过程，伴随商路、僧侣、译经、石窟和城市交流逐步展开。印度、中亚、敦煌、长安、洛阳等节点共同构成佛法东传的历史路线。 从印度到中亚、敦煌、长安、洛阳的路线地图。 丝绸之路 佛教传入中国 敦煌 长安 历史地图">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-33-poster.jpg" data-title="丝绸之路佛法东传路线图" data-intro="丝绸之路佛法东传路线图以图谱方式梳理核心名相与结构关系。佛教传入中国经历了漫长过程，伴随商路、僧侣、译经、石窟和城市交流逐步展开。印度、中亚、敦煌、长安、洛阳等节点共同构成佛法东传的历史路线。">
+      <img src="assets/posters/xhs-33-poster.jpg" alt="丝绸之路佛法东传路线图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 33</div>
+      <h3>丝绸之路佛法东传路线图</h3>
+      <p>丝绸之路佛法东传路线图以图谱方式梳理核心名相与结构关系。佛教传入中国经历了漫长过程，伴随商路、僧侣、译经、石窟和城市交流逐步展开。印度、中亚、敦煌、长安、洛阳等节点共同构成佛法东传的历史路线。</p>
+      <div class="card-tags"><span>丝绸之路</span><span>佛教传入中国</span><span>敦煌</span><span>长安</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="鸠摩罗什译经知识图 历史路线 鸠摩罗什译经知识图以图谱方式梳理核心名相与结构关系。鸠摩罗什是汉译佛经史上的关键人物。他的译文兼具准确性和文学性，对《金刚经》《法华经》《维摩诘经》等经典在汉地传播影响深远。 人物中心图：生平路线、译经地点、代表译本、文化影响。 鸠摩罗什 译经 长安 佛教史 文化桥梁">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-34-poster.jpg" data-title="鸠摩罗什译经知识图" data-intro="鸠摩罗什译经知识图以图谱方式梳理核心名相与结构关系。鸠摩罗什是汉译佛经史上的关键人物。他的译文兼具准确性和文学性，对《金刚经》《法华经》《维摩诘经》等经典在汉地传播影响深远。">
+      <img src="assets/posters/xhs-34-poster.jpg" alt="鸠摩罗什译经知识图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 34</div>
+      <h3>鸠摩罗什译经知识图</h3>
+      <p>鸠摩罗什译经知识图以图谱方式梳理核心名相与结构关系。鸠摩罗什是汉译佛经史上的关键人物。他的译文兼具准确性和文学性，对《金刚经》《法华经》《维摩诘经》等经典在汉地传播影响深远。</p>
+      <div class="card-tags"><span>鸠摩罗什</span><span>译经</span><span>长安</span><span>佛教史</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="玄奘西行路线地图 历史路线 玄奘西行路线地图以图谱方式梳理核心名相与结构关系。玄奘西行是一段真实的求法旅程。他从长安出发，穿越西域到印度那烂陀学习，回国后主持译经。其意义不仅在旅行，更在学术、信仰和中印文化交流。 长安到那烂陀的路线节点，标出沙漠、葱岭、印度诸地。 玄奘 西行 那烂陀 历史路线 佛教史">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-35-poster.jpg" data-title="玄奘西行路线地图" data-intro="玄奘西行路线地图以图谱方式梳理核心名相与结构关系。玄奘西行是一段真实的求法旅程。他从长安出发，穿越西域到印度那烂陀学习，回国后主持译经。其意义不仅在旅行，更在学术、信仰和中印文化交流。">
+      <img src="assets/posters/xhs-35-poster.jpg" alt="玄奘西行路线地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 35</div>
+      <h3>玄奘西行路线地图</h3>
+      <p>玄奘西行路线地图以图谱方式梳理核心名相与结构关系。玄奘西行是一段真实的求法旅程。他从长安出发，穿越西域到印度那烂陀学习，回国后主持译经。其意义不仅在旅行，更在学术、信仰和中印文化交流。</p>
+      <div class="card-tags"><span>玄奘</span><span>西行</span><span>那烂陀</span><span>历史路线</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="鉴真东渡路线图 历史路线 鉴真东渡路线图以图谱方式梳理核心名相与结构关系。鉴真东渡体现了佛教传播中的坚持与文化交流。他六次尝试东渡日本，最终将律宗、佛教戒法以及唐代医学、建筑、书法等文化带到日本。 从扬州到日本的海路时间轴，标注失败与成功节点。 鉴真 东渡日本 唐代 佛教传播 历史文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-36-poster.jpg" data-title="鉴真东渡路线图" data-intro="鉴真东渡路线图以图谱方式梳理核心名相与结构关系。鉴真东渡体现了佛教传播中的坚持与文化交流。他六次尝试东渡日本，最终将律宗、佛教戒法以及唐代医学、建筑、书法等文化带到日本。">
+      <img src="assets/posters/xhs-36-poster.jpg" alt="鉴真东渡路线图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 36</div>
+      <h3>鉴真东渡路线图</h3>
+      <p>鉴真东渡路线图以图谱方式梳理核心名相与结构关系。鉴真东渡体现了佛教传播中的坚持与文化交流。他六次尝试东渡日本，最终将律宗、佛教戒法以及唐代医学、建筑、书法等文化带到日本。</p>
+      <div class="card-tags"><span>鉴真</span><span>东渡日本</span><span>唐代</span><span>佛教传播</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="佛教入藏时间线 历史路线 佛教入藏时间线以图谱方式梳理核心名相与结构关系。佛教入藏经历前弘期、后弘期等复杂历史阶段，涉及松赞干布、赤松德赞、莲花生、寂护等人物。它是翻译、寺院制度、密教修法和本土文化互动的结果。 吐蕃时间轴，分前弘期、后弘期、重要人物和寺院。 藏传佛教 莲花生 吐蕃 佛教史 时间线">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-37-poster.jpg" data-title="佛教入藏时间线" data-intro="佛教入藏时间线以图谱方式梳理核心名相与结构关系。佛教入藏经历前弘期、后弘期等复杂历史阶段，涉及松赞干布、赤松德赞、莲花生、寂护等人物。它是翻译、寺院制度、密教修法和本土文化互动的结果。">
+      <img src="assets/posters/xhs-37-poster.jpg" alt="佛教入藏时间线知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 37</div>
+      <h3>佛教入藏时间线</h3>
+      <p>佛教入藏时间线以图谱方式梳理核心名相与结构关系。佛教入藏经历前弘期、后弘期等复杂历史阶段，涉及松赞干布、赤松德赞、莲花生、寂护等人物。它是翻译、寺院制度、密教修法和本土文化互动的结果。</p>
+      <div class="card-tags"><span>藏传佛教</span><span>莲花生</span><span>吐蕃</span><span>佛教史</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="人物宗派" data-search="禅宗传承谱系图 人物宗派 禅宗传承谱系图以图谱方式梳理核心名相与结构关系。禅宗传承从达摩、慧可、僧璨、道信、弘忍到慧能等祖师展开。它不仅是人物谱系，也反映中国佛教从印度传承到本土思想风格的转化。 人物树：达摩、慧可、僧璨、道信、弘忍、慧能，分出南北宗背景。 禅宗 达摩 慧能 传承谱系 佛教史">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-38-poster.jpg" data-title="禅宗传承谱系图" data-intro="禅宗传承谱系图以图谱方式梳理核心名相与结构关系。禅宗传承从达摩、慧可、僧璨、道信、弘忍到慧能等祖师展开。它不仅是人物谱系，也反映中国佛教从印度传承到本土思想风格的转化。">
+      <img src="assets/posters/xhs-38-poster.jpg" alt="禅宗传承谱系图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">人物宗派 · 38</div>
+      <h3>禅宗传承谱系图</h3>
+      <p>禅宗传承谱系图以图谱方式梳理核心名相与结构关系。禅宗传承从达摩、慧可、僧璨、道信、弘忍到慧能等祖师展开。它不仅是人物谱系，也反映中国佛教从印度传承到本土思想风格的转化。</p>
+      <div class="card-tags"><span>禅宗</span><span>达摩</span><span>慧能</span><span>传承谱系</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="人物宗派" data-search="南传、汉传、藏传佛教对照表 人物宗派 南传、汉传、藏传佛教对照表以图谱方式梳理核心名相与结构关系。南传、汉传、藏传都属于佛教，但在经典语言、地区分布、修行传统、寺院建筑、服饰和仪轨上各有特点。理解差异，有助于避免把佛教看成单一形态。 三列对照：地区、经典、修行传统、建筑、服饰、视觉元素。 南传佛教 汉传佛教 藏传佛教 对照表 佛教知识">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-39-poster.jpg" data-title="南传、汉传、藏传佛教对照表" data-intro="南传、汉传、藏传佛教对照表以图谱方式梳理核心名相与结构关系。南传、汉传、藏传都属于佛教，但在经典语言、地区分布、修行传统、寺院建筑、服饰和仪轨上各有特点。理解差异，有助于避免把佛教看成单一形态。">
+      <img src="assets/posters/xhs-39-poster.jpg" alt="南传、汉传、藏传佛教对照表知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">人物宗派 · 39</div>
+      <h3>南传、汉传、藏传佛教对照表</h3>
+      <p>南传、汉传、藏传佛教对照表以图谱方式梳理核心名相与结构关系。南传、汉传、藏传都属于佛教，但在经典语言、地区分布、修行传统、寺院建筑、服饰和仪轨上各有特点。理解差异，有助于避免把佛教看成单一形态。</p>
+      <div class="card-tags"><span>南传佛教</span><span>汉传佛教</span><span>藏传佛教</span><span>对照表</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="历史路线" data-search="中国石窟寺路线地图 历史路线 中国石窟寺路线地图以图谱方式梳理核心名相与结构关系。中国石窟寺把佛教信仰、雕塑、壁画、建筑和丝路交流凝结在山崖之间。敦煌、云冈、龙门、麦积山等石窟各有时代风格，是佛教艺术中国化的重要见证。 中国地图标出主要石窟，旁边列年代、风格和代表看点。 石窟 敦煌 龙门石窟 云冈石窟 文化旅行">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-40-poster.jpg" data-title="中国石窟寺路线地图" data-intro="中国石窟寺路线地图以图谱方式梳理核心名相与结构关系。中国石窟寺把佛教信仰、雕塑、壁画、建筑和丝路交流凝结在山崖之间。敦煌、云冈、龙门、麦积山等石窟各有时代风格，是佛教艺术中国化的重要见证。">
+      <img src="assets/posters/xhs-40-poster.jpg" alt="中国石窟寺路线地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">历史路线 · 40</div>
+      <h3>中国石窟寺路线地图</h3>
+      <p>中国石窟寺路线地图以图谱方式梳理核心名相与结构关系。中国石窟寺把佛教信仰、雕塑、壁画、建筑和丝路交流凝结在山崖之间。敦煌、云冈、龙门、麦积山等石窟各有时代风格，是佛教艺术中国化的重要见证。</p>
+      <div class="card-tags"><span>石窟</span><span>敦煌</span><span>龙门石窟</span><span>云冈石窟</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="敦煌壁画元素图鉴 图像符号 敦煌壁画元素图鉴以图谱方式梳理核心名相与结构关系。敦煌壁画包含飞天、藻井、莲花、供养人、经变画等丰富元素。它不仅呈现佛教故事，也保存了丝路审美、古代服饰、音乐舞蹈和社会生活的视觉资料。 元素分区图，配短解释和观看重点。 敦煌 壁画 飞天 佛教艺术 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-41-poster.jpg" data-title="敦煌壁画元素图鉴" data-intro="敦煌壁画元素图鉴以图谱方式梳理核心名相与结构关系。敦煌壁画包含飞天、藻井、莲花、供养人、经变画等丰富元素。它不仅呈现佛教故事，也保存了丝路审美、古代服饰、音乐舞蹈和社会生活的视觉资料。">
+      <img src="assets/posters/xhs-41-poster.jpg" alt="敦煌壁画元素图鉴知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 41</div>
+      <h3>敦煌壁画元素图鉴</h3>
+      <p>敦煌壁画元素图鉴以图谱方式梳理核心名相与结构关系。敦煌壁画包含飞天、藻井、莲花、供养人、经变画等丰富元素。它不仅呈现佛教故事，也保存了丝路审美、古代服饰、音乐舞蹈和社会生活的视觉资料。</p>
+      <div class="card-tags"><span>敦煌</span><span>壁画</span><span>飞天</span><span>佛教艺术</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="图像符号" data-search="唐卡构图说明图 图像符号 唐卡构图说明图以图谱方式梳理核心名相与结构关系。唐卡构图有严密的宗教秩序，中心多为本尊，周围安排眷属、护法、供养物和象征元素。中轴、比例和层级共同服务于观修和教义表达。 一张唐卡构图拆解，标出中轴、坛城、边饰和人物层级。 唐卡 藏传佛教 佛教艺术 构图 图解">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-42-poster.jpg" data-title="唐卡构图说明图" data-intro="唐卡构图说明图以图谱方式梳理核心名相与结构关系。唐卡构图有严密的宗教秩序，中心多为本尊，周围安排眷属、护法、供养物和象征元素。中轴、比例和层级共同服务于观修和教义表达。">
+      <img src="assets/posters/xhs-42-poster.jpg" alt="唐卡构图说明图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">图像符号 · 42</div>
+      <h3>唐卡构图说明图</h3>
+      <p>唐卡构图说明图以图谱方式梳理核心名相与结构关系。唐卡构图有严密的宗教秩序，中心多为本尊，周围安排眷属、护法、供养物和象征元素。中轴、比例和层级共同服务于观修和教义表达。</p>
+      <div class="card-tags"><span>唐卡</span><span>藏传佛教</span><span>佛教艺术</span><span>构图</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="宇宙世界观" data-search="曼荼罗结构图 宇宙世界观 曼荼罗结构图以图谱方式梳理核心名相与结构关系。曼荼罗是一座象征性的修行宫城，外圈代表边界和护持，四门象征进入路径，中心指向本尊或觉悟核心。它把宇宙秩序、仪轨和观想浓缩为一个结构。 从外圈到中心逐层拆解：边界、门、宫殿、中心本尊。 曼荼罗 坛城 藏传佛教 佛教艺术 图解">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-43-poster.jpg" data-title="曼荼罗结构图" data-intro="曼荼罗结构图以图谱方式梳理核心名相与结构关系。曼荼罗是一座象征性的修行宫城，外圈代表边界和护持，四门象征进入路径，中心指向本尊或觉悟核心。它把宇宙秩序、仪轨和观想浓缩为一个结构。">
+      <img src="assets/posters/xhs-43-poster.jpg" alt="曼荼罗结构图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">宇宙世界观 · 43</div>
+      <h3>曼荼罗结构图</h3>
+      <p>曼荼罗结构图以图谱方式梳理核心名相与结构关系。曼荼罗是一座象征性的修行宫城，外圈代表边界和护持，四门象征进入路径，中心指向本尊或觉悟核心。它把宇宙秩序、仪轨和观想浓缩为一个结构。</p>
+      <div class="card-tags"><span>曼荼罗</span><span>坛城</span><span>藏传佛教</span><span>佛教艺术</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="佛教节日年历图 寺院生活 佛教节日年历图以图谱方式梳理核心名相与结构关系。佛教节日年历记录一年中的重要纪念日，如佛诞、成道、涅槃、盂兰盆等。每个节日都有特定纪念对象和活动重点，构成寺院与信众共同的时间秩序。 年度圆盘或月份日历，标注节日、含义和常见活动。 佛教节日 佛诞 盂兰盆 年历 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-44-poster.jpg" data-title="佛教节日年历图" data-intro="佛教节日年历图以图谱方式梳理核心名相与结构关系。佛教节日年历记录一年中的重要纪念日，如佛诞、成道、涅槃、盂兰盆等。每个节日都有特定纪念对象和活动重点，构成寺院与信众共同的时间秩序。">
+      <img src="assets/posters/xhs-44-poster.jpg" alt="佛教节日年历图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 44</div>
+      <h3>佛教节日年历图</h3>
+      <p>佛教节日年历图以图谱方式梳理核心名相与结构关系。佛教节日年历记录一年中的重要纪念日，如佛诞、成道、涅槃、盂兰盆等。每个节日都有特定纪念对象和活动重点，构成寺院与信众共同的时间秩序。</p>
+      <div class="card-tags"><span>佛教节日</span><span>佛诞</span><span>盂兰盆</span><span>年历</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="寺院早晚课流程图 寺院生活 寺院早晚课流程图以图谱方式梳理核心名相与结构关系。寺院早晚课是日常修行功课，通常包含唱诵、礼拜、称名、回向等环节。它通过固定时间、声音和身体动作，让修行者每天安顿身心、提醒愿心。 时间线：唱诵、礼拜、回向、用斋等环节。 早晚课 寺院生活 佛教仪轨 修行日常 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-45-poster.jpg" data-title="寺院早晚课流程图" data-intro="寺院早晚课流程图以图谱方式梳理核心名相与结构关系。寺院早晚课是日常修行功课，通常包含唱诵、礼拜、称名、回向等环节。它通过固定时间、声音和身体动作，让修行者每天安顿身心、提醒愿心。">
+      <img src="assets/posters/xhs-45-poster.jpg" alt="寺院早晚课流程图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 45</div>
+      <h3>寺院早晚课流程图</h3>
+      <p>寺院早晚课流程图以图谱方式梳理核心名相与结构关系。寺院早晚课是日常修行功课，通常包含唱诵、礼拜、称名、回向等环节。它通过固定时间、声音和身体动作，让修行者每天安顿身心、提醒愿心。</p>
+      <div class="card-tags"><span>早晚课</span><span>寺院生活</span><span>佛教仪轨</span><span>修行日常</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="居士修行日常地图 寺院生活 居士修行日常地图以图谱方式梳理核心名相与结构关系。居士修行强调把佛法落实在日常生活中。工作、饮食、情绪、人际关系和睡前反省，都可以成为觉察、持戒、修善和减少伤害的练习场。 一天时间轴：起床、工作、用餐、情绪、睡前，对应觉察和善行。 居士 修行日常 正念生活 佛教生活 自我提升">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-46-poster.jpg" data-title="居士修行日常地图" data-intro="居士修行日常地图以图谱方式梳理核心名相与结构关系。居士修行强调把佛法落实在日常生活中。工作、饮食、情绪、人际关系和睡前反省，都可以成为觉察、持戒、修善和减少伤害的练习场。">
+      <img src="assets/posters/xhs-46-poster.jpg" alt="居士修行日常地图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 46</div>
+      <h3>居士修行日常地图</h3>
+      <p>居士修行日常地图以图谱方式梳理核心名相与结构关系。居士修行强调把佛法落实在日常生活中。工作、饮食、情绪、人际关系和睡前反省，都可以成为觉察、持戒、修善和减少伤害的练习场。</p>
+      <div class="card-tags"><span>居士</span><span>修行日常</span><span>正念生活</span><span>佛教生活</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="寺院生活" data-search="禅茶一味图谱 寺院生活 禅茶一味图谱以图谱方式梳理核心名相与结构关系。禅茶一味强调在喝茶过程中训练专注与觉察。温杯、闻香、观色、品味、回甘都可以成为观察当下的入口，使茶从生活审美延伸为身心修行。 茶席流程和禅修心法并列：净手、温杯、观色、闻香、品味、回甘。 禅茶一味 茶文化 禅意生活 东方美学 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-47-poster.jpg" data-title="禅茶一味图谱" data-intro="禅茶一味图谱以图谱方式梳理核心名相与结构关系。禅茶一味强调在喝茶过程中训练专注与觉察。温杯、闻香、观色、品味、回甘都可以成为观察当下的入口，使茶从生活审美延伸为身心修行。">
+      <img src="assets/posters/xhs-47-poster.jpg" alt="禅茶一味图谱知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">寺院生活 · 47</div>
+      <h3>禅茶一味图谱</h3>
+      <p>禅茶一味图谱以图谱方式梳理核心名相与结构关系。禅茶一味强调在喝茶过程中训练专注与觉察。温杯、闻香、观色、品味、回甘都可以成为观察当下的入口，使茶从生活审美延伸为身心修行。</p>
+      <div class="card-tags"><span>禅茶一味</span><span>茶文化</span><span>禅意生活</span><span>东方美学</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="爆款模板" data-search="佛教常见误解澄清图 爆款模板 佛教常见误解澄清图以图谱方式梳理核心名相与结构关系。佛教常见误解包括把佛教等同迷信、消极、逃避现实或只讲来世。更准确地说，佛教重视因缘、行动、觉察和离苦，关注如何减少烦恼与伤害。 左右对照：常见误解 vs 更准确说法。 佛教误解 佛学入门 传统文化 知识科普 辟谣">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-48-poster.jpg" data-title="佛教常见误解澄清图" data-intro="佛教常见误解澄清图以图谱方式梳理核心名相与结构关系。佛教常见误解包括把佛教等同迷信、消极、逃避现实或只讲来世。更准确地说，佛教重视因缘、行动、觉察和离苦，关注如何减少烦恼与伤害。">
+      <img src="assets/posters/xhs-48-poster.jpg" alt="佛教常见误解澄清图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">爆款模板 · 48</div>
+      <h3>佛教常见误解澄清图</h3>
+      <p>佛教常见误解澄清图以图谱方式梳理核心名相与结构关系。佛教常见误解包括把佛教等同迷信、消极、逃避现实或只讲来世。更准确地说，佛教重视因缘、行动、觉察和离苦，关注如何减少烦恼与伤害。</p>
+      <div class="card-tags"><span>佛教误解</span><span>佛学入门</span><span>传统文化</span><span>知识科普</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="人物宗派" data-search="佛教与儒道融合关系图 人物宗派 佛教与儒道融合关系图以图谱方式梳理核心名相与结构关系。佛教进入中国后，与儒家伦理、道家自然观和本土礼俗长期互动。三教之间既有争论，也有吸收与转化，共同塑造了中国思想、艺术和生活礼仪。 三圆交集图：伦理、修身、宇宙观、仪式、文学艺术。 三教合流 儒释道 中国文化 佛教中国化 传统文化">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-49-poster.jpg" data-title="佛教与儒道融合关系图" data-intro="佛教与儒道融合关系图以图谱方式梳理核心名相与结构关系。佛教进入中国后，与儒家伦理、道家自然观和本土礼俗长期互动。三教之间既有争论，也有吸收与转化，共同塑造了中国思想、艺术和生活礼仪。">
+      <img src="assets/posters/xhs-49-poster.jpg" alt="佛教与儒道融合关系图知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">人物宗派 · 49</div>
+      <h3>佛教与儒道融合关系图</h3>
+      <p>佛教与儒道融合关系图以图谱方式梳理核心名相与结构关系。佛教进入中国后，与儒家伦理、道家自然观和本土礼俗长期互动。三教之间既有争论，也有吸收与转化，共同塑造了中国思想、艺术和生活礼仪。</p>
+      <div class="card-tags"><span>三教合流</span><span>儒释道</span><span>中国文化</span><span>佛教中国化</span></div>
+    </div>
+  </article>
+
+  <article class="atlas-card" data-category="爆款模板" data-search="小红书佛教知识图谱爆款模板 爆款模板 小红书佛教知识图谱爆款模板以图谱方式梳理核心名相与结构关系。小红书佛教知识图谱的内容结构通常包括明确标题、中心知识框架、关键名相解释、总结句和标签组合。核心不是装饰，而是把复杂知识整理成可读、可传播的形式。 模板拆解图：封面区、中心图谱、知识卡、总结区、互动钩子。 小红书运营 知识图谱 爆款模板 AI作图 内容策略">
+    <button class="poster-button" type="button" data-image="assets/posters/xhs-50-poster.jpg" data-title="小红书佛教知识图谱爆款模板" data-intro="小红书佛教知识图谱爆款模板以图谱方式梳理核心名相与结构关系。小红书佛教知识图谱的内容结构通常包括明确标题、中心知识框架、关键名相解释、总结句和标签组合。核心不是装饰，而是把复杂知识整理成可读、可传播的形式。">
+      <img src="assets/posters/xhs-50-poster.jpg" alt="小红书佛教知识图谱爆款模板知识图谱">
+    </button>
+    <div class="card-copy">
+      <div class="card-kicker">爆款模板 · 50</div>
+      <h3>小红书佛教知识图谱爆款模板</h3>
+      <p>小红书佛教知识图谱爆款模板以图谱方式梳理核心名相与结构关系。小红书佛教知识图谱的内容结构通常包括明确标题、中心知识框架、关键名相解释、总结句和标签组合。核心不是装饰，而是把复杂知识整理成可读、可传播的形式。</p>
+      <div class="card-tags"><span>小红书运营</span><span>知识图谱</span><span>爆款模板</span><span>AI作图</span></div>
+    </div>
+  </article></div>
+    </section>
+
+    <section class="shell closing" id="visit">
+      <div class="closing-card">
+        <div>
+          <h2>愿每一次阅读，都多一分清明。</h2>
+          <p>把难懂的名相变成可观看的路径，把散落的知识整理成可以抵达的图谱。</p>
+        </div>
+        <a class="primary" href="#atlas">继续浏览</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>莲境图谱 · 佛教传统文化知识馆。内容仅作文化学习与艺术欣赏，发布引用前建议核校经典出处。</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="close" type="button" aria-label="关闭">×</button>
+    <div class="lightbox-panel">
+      <img id="lightbox-image" alt="">
+      <div class="lightbox-copy">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-intro"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const grid = document.getElementById("grid");
+    const cards = Array.from(document.querySelectorAll(".atlas-card"));
+    const search = document.getElementById("search");
+    const filters = document.getElementById("filters");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxIntro = document.getElementById("lightbox-intro");
+    let activeCategory = "全部";
+
+    function applyFilters() {
+      const query = search.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const matchCategory = activeCategory === "全部" || card.dataset.category === activeCategory;
+        const matchSearch = !query || card.dataset.search.toLowerCase().includes(query);
+        card.hidden = !(matchCategory && matchSearch);
+      });
+    }
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      filters.querySelectorAll("button").forEach((item) => item.classList.toggle("active", item === button));
+      applyFilters();
+    });
+
+    search.addEventListener("input", applyFilters);
+
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-image]");
+      if (button && button.dataset.image) {
+        lightboxImage.src = button.dataset.image;
+        lightboxImage.alt = button.dataset.title;
+        lightboxTitle.textContent = button.dataset.title;
+        lightboxIntro.textContent = button.dataset.intro;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+        return;
+      }
+      if (event.target === lightbox || event.target.closest(".close")) {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImage.removeAttribute("src");
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+      }
+    });
+  </script>
+</body>
+</html>
